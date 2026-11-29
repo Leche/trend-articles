@@ -1,13 +1,13 @@
 name: 요약 영상 생성
 
-# 트렌드림 아침 브리핑 영상(reel/build.py). 평일 08:00 KST 에 그날 다이제스트로 만들고,
-# 8시 이후 다이제스트가 바뀌면(기사 교체·인트로 다시 쓰기 커밋) 진행 중인 생성을 취소하고 최신본으로 다시 만든다.
+# 트렌드림 아침 브리핑 영상(reel/build.py). 평일 07:00 KST 에 그날 다이제스트로 만들고,
+# 7시 이후 다이제스트가 바뀌면(기사 교체·인트로 다시 쓰기 커밋) 진행 중인 생성을 취소하고 최신본으로 다시 만든다.
 # 결과 mp4 는 액션 아티팩트(reel-YYYY-MM-DD)로 보관한다 — 공개 주소 없음, 레포에 안 쌓임.
 # 아지트 업로드는 맥(사내망·크롬 로그인)이 아티팩트를 받아 한다(3단계).
 
 on:
   schedule:
-    - cron: '2 23 * * 0-4'        # 월~금 08:02 KST. 깃헙 스케줄은 자주 빠져서 맥 업로더가 08:10에 실행이 없으면 대신 띄운다
+    - cron: '0 22 * * 0-4'        # 월~금 07:00 KST(리체 결정 11/29, 10시 발행 전 여유 확보). 깃헙 스케줄이 빠지면 08:10 맥 업로더·08:50 아침 브리핑이 대신 띄운다
   push:
     branches: [main]
     paths: ['20*/index.html']
@@ -49,8 +49,8 @@ jobs:
           elif ev != "workflow_dispatch":
               if now.weekday() >= 5:
                   run, why = False, "주말"
-              elif ev == "push" and not (datetime.time(7, 55) <= now.time() <= datetime.time(11, 0)):
-                  run, why = False, f"8시 전후 창 밖의 커밋({now:%H:%M})"
+              elif ev == "push" and not (datetime.time(6, 55) <= now.time() <= datetime.time(11, 0)):
+                  run, why = False, f"7시~11시 창 밖의 커밋({now:%H:%M})"
           print(f"date={date}")
           print(f"run={'true' if run else 'false'}")
           print(f"[guard] {ev} {date} → {'실행' if run else '건너뜀: ' + why}", file=sys.stderr)
