@@ -1,13 +1,12 @@
 name: 요약 영상 생성
 
-# 트렌드림 아침 브리핑 영상(reel/build.py). 평일 08:00 KST 에 그날 다이제스트로 만들고,
-# 8시 이후 다이제스트가 바뀌면(기사 교체·인트로 다시 쓰기 커밋) 진행 중인 생성을 취소하고 최신본으로 다시 만든다.
+# 트렌드림 아침 브리핑 영상(reel/build.py). 평일 07:00 KST 에 cron-job.org('트렌드림 요약 영상' 잡)가 깨워 그날 다이제스트로 만들고,
+# 7시 이후 다이제스트가 바뀌면(기사 교체·인트로 다시 쓰기 커밋) 진행 중인 생성을 취소하고 최신본으로 다시 만든다.
 # 결과 mp4 는 액션 아티팩트(reel-YYYY-MM-DD)로 보관한다 — 공개 주소 없음, 레포에 안 쌓임.
 # 아지트 업로드는 맥(사내망·크롬 로그인)이 아티팩트를 받아 한다(3단계).
 
 on:
-  schedule:
-    - cron: '2 23 * * 0-4'        # 월~금 08:02 KST. 깃헙 스케줄은 자주 빠져서 맥 업로더가 08:10에 실행이 없으면 대신 띄운다
+  # 깃헙 자체 schedule 은 이 레포에서 자주 빠져서 쓰지 않는다(2026-11-29). 07:00 cron-job.org → 빠지면 08:10 맥 업로더·08:50 아침 브리핑이 대신 띄운다.
   push:
     branches: [main]
     paths: ['20*/index.html']
@@ -43,14 +42,23 @@ jobs:
           now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
           date = os.environ.get("INPUT_DATE", "").strip() or now.date().isoformat()
           ev = os.environ["EVENT"]
+          def _pending_today(d):
+              import json
+              try:
+                  pp = json.load(open("pending-publish.json"))
+              except Exception:
+                  return False
+              return pp.get("date") == d and not pp.get("test_mode")
           run, why = True, ""
           if not os.path.exists(f"{date}/index.html"):
               run, why = False, f"{date} 다이제스트 없음"
+          elif not os.environ.get("INPUT_DATE", "").strip() and not _pending_today(date):
+              run, why = False, "오늘 실제 발행 예약 없음(놀금·취소·테스트 예약)"
           elif ev != "workflow_dispatch":
               if now.weekday() >= 5:
                   run, why = False, "주말"
-              elif ev == "push" and not (datetime.time(7, 55) <= now.time() <= datetime.time(11, 0)):
-                  run, why = False, f"8시 전후 창 밖의 커밋({now:%H:%M})"
+              elif ev == "push" and not (datetime.time(6, 55) <= now.time() <= datetime.time(11, 0)):
+                  run, why = False, f"7시~11시 창 밖의 커밋({now:%H:%M})"
           print(f"date={date}")
           print(f"run={'true' if run else 'false'}")
           print(f"[guard] {ev} {date} → {'실행' if run else '건너뜀: ' + why}", file=sys.stderr)
