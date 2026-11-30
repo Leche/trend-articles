@@ -98,6 +98,7 @@ jobs:
           path: |
             ${{ runner.temp }}/reel/out/reel.mp4
             ${{ runner.temp }}/reel/out/meta.json
+            ${{ runner.temp }}/reel/script_llm.json
           retention-days: 3
           if-no-files-found: error
 

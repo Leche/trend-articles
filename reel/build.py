@@ -114,8 +114,9 @@ def write_script(dg, clips, date):
 - tts: text 와 같은 문장을 소리 나는 대로. 숫자·%·연도·영문 약어·영문 브랜드는 한글 발음으로(2,900만→이천구백만, 32%→삼십이 퍼센트, AI→에이아이, X→엑스).
   쉼표·마침표의 개수와 위치는 text 와 똑같이 유지한다(자막 시각을 맞추는 데 쓴다).
 - head: 화면 하단 타이틀. "주체, 핵심" 형식 22자 이하.
-- key: 기사의 핵심이 진짜 숫자일 때만(예: "2,900만 곡", "32%", "1시간"). 숫자가 아니면 빈 문자열. cap 은 그 숫자 설명 18자 이하(숫자 없으면 빈 문자열).
-  화면 첫 5초는 하단 타이틀이 차지하므로, key 숫자는 첫 문장보다 두 번째 문장 이후에 말하게 쓴다.
+- key: 기사에 구체적인 숫자(개수·기간·비율·금액·사람 수 등, 예: "2,900만 곡", "32%", "14일", "70여 개")가 있으면 그중 가장 인상적인 하나를 반드시 고른다.
+  숫자가 전혀 없을 때만 빈 문자열. 화면에 크게 띄우는 장면이라 숫자가 있는 기사를 비워 두지 않는다. cap 은 그 숫자 설명 18자 이하(숫자 없으면 빈 문자열).
+  고른 숫자는 text 에 반드시 들어가야 하고, 화면 첫 5초는 하단 타이틀이 차지하므로 첫 문장보다 두 번째 문장 이후에 말하게 쓴다.
 - key_tts: key 가 있을 때 tts 안에서 그 숫자를 읽는 부분 문자열을 그대로 옮긴다(예: "이천구백만"). 없으면 빈 문자열.
 - clips: 라이브러리에서 서로 다른 id 2개. 먼저 기사 주제의 분류(예: 결제→shopping·finance, 법·규제→law, 보안·해킹→security, 반도체→chip, 스트리밍→stream, 메신저→message, AI 모델→ai·code·cloud)에서 고르고,
   맞는 분류가 없거나 부족하면 가장 가까운 분류에서 고른다. 두 클립은 서로 다른 장면이어야 한다(같은 분류여도 다른 구도).
@@ -137,7 +138,8 @@ def write_script(dg, clips, date):
             if c["id"] not in used and c["id"] not in ok and not c.get("people"):
                 ok.append(c["id"])
         a["clips"] = ok; used.update(ok)
-        if a["key"] and a["key_tts"] not in a["tts"]:
+        if a["key"] and a["key_tts"].replace(" ", "") not in a["tts"].replace(" ", ""):   # 공백 차이는 timeline.py 가 보정한다
+            print(f"   ⚠️ {a['num']}번 숫자 '{a['key']}' 버림: key_tts '{a['key_tts']}' 가 나레이션에 없음")
             a["key"] = a["cap"] = a["key_tts"] = ""
     return sc
 
@@ -351,8 +353,11 @@ def plan(date, dg, sc, clips, work):
             src = urllib.parse.urlparse(g.get("link", "")).netloc.replace("www.", "")
             seg.update({"num": a["num"], "src": src, "head": a["head"], "thumb": g.get("thumb") or ""})
             K = TL["cues"].get(f"k{a['num']}")
-            if a["key"] and K and K >= s0 + title_end + 0.2:
-                seg.update({"key": a["key"], "cap": a["cap"], "K": round(K, 3)})
+            # 숫자가 하단 타이틀이 떠 있는 동안 나오면 버리지 않고 타이틀이 빠진 직후로 미뤄 띄운다(리체 지적 11/30: 숫자 장면이 하나뿐)
+            Kshow = max(K, s0 + title_end + 0.2) if K else None
+            if a["key"] and Kshow and Kshow <= s1 - 3.0:
+                seg.update({"key": a["key"], "cap": a["cap"], "K": round(Kshow, 3)})
+            print(f"   🔢 {a['num']}번 숫자: {a['key'] or '없음'}" + (f" → {Kshow - s0:.1f}초에 표시" if "K" in seg else (" (시각 못 맞춰 뺌)" if a["key"] else "")))
             if seg["thumb"]:
                 # 리체 지적(2026-11-27): 카드가 기사 8~10초 지점에 떠서 너무 늦음, 타이틀과 같이 뜨면 복잡함
                 # → 하단 타이틀이 빠지자마자(5.2초) 띄운다. 핵심 숫자가 그 사이에 나오면 카드를 어둡게 눌러 그 위에 숫자를 얹는다(scenes.js).
