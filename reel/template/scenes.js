@@ -33,7 +33,7 @@ window.__seek = async t => {
 const stills = {};
 SHOTS.filter(s => s.kind === 'img').forEach(s => { stills[s.src] = REEL.img(s.src); });
 const thumbs = {};
-ARTS.forEach(s => { thumbs[s.id] = REEL.img(`../assets/src/${s.thumb}`); });
+ARTS.forEach(s => { if (s.thumb && s.ev) thumbs[s.id] = REEL.img(`../assets/src/${s.thumb}`); });   // 썸네일 없는 기사는 카드 없이 영상만(12/1 8번 기사로 렌더가 죽었던 문제)
 
 /* ── 장면 1: 필름(배경 영상) ── */
 REEL.scene({
@@ -148,9 +148,10 @@ REEL.scene({
         kc = split(key, 'char', { mask: true });
         cap = h('div', 'center', el, s.cap); css(cap, { zIndex: 3, top: '572px', fontSize: '46px', fontWeight: 600, letterSpacing: '-0.02em', color: 'rgba(255,255,255,.9)', textShadow: SH });
       }
-      const card = h('div', 'a', el); css(card, { left: '360px', top: '140px', width: '1200px', height: '750px', zIndex: 1,  /* 타이틀이 빠진 뒤에 뜨므로 크게(기존 1080×675보다 살짝) */ borderRadius: '18px', overflow: 'hidden',
+      const im = thumbs[s.id];
+      const card = im ? h('div', 'a', el) : null; if (card) css(card, { left: '360px', top: '140px', width: '1200px', height: '750px', zIndex: 1,  /* 타이틀이 빠진 뒤에 뜨므로 크게(기존 1080×675보다 살짝) */ borderRadius: '18px', overflow: 'hidden',
         boxShadow: '0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.14)', transformOrigin: '50% 60%' });
-      const im = thumbs[s.id]; card.appendChild(im); css(im, { width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(.8) brightness(.88) contrast(.97)' });
+      if (card) { card.appendChild(im); } if (im) css(im, { width: '100%', height: '100%', objectFit: 'cover', filter: 'saturate(.8) brightness(.88) contrast(.97)' });
       const clab = null;
       return { s, box, meta, bar: meta.querySelector('.bar'), ws, key, kc, cap, card, clab, im };
     });
@@ -184,6 +185,7 @@ REEL.scene({
         css(o.cap, { opacity: c.toFixed(3), transform: `translateY(${((1 - c) * 14).toFixed(1)}px)` });
       }
       // 기사 이미지 카드
+      if (!o.card) return;
       const ev = prog(t, s.ev[0], 0.55, ease.snap), evo = prog(t, s.ev[1] - 0.35, 0.35, ease.exit);
       const life = clamp((t - s.ev[0]) / (s.ev[1] - s.ev[0]));
       // 카드 위에 핵심 숫자가 얹히는 동안은 카드를 어둡게 눌러 숫자를 읽히게 한다
