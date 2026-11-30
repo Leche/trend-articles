@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)"><title>2026. 12. 1 화요일 Trend Article Digest</title><style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --line:#ededed; --text:#191919; --text2:#333; --text3:#555; --text4:#888; --text5:#999;
+  --surface:#fff; --page:#f0f0f0; --link-bg:rgba(10,115,220,0.08); --link-border:rgba(10,115,220,0.08); --link-text:#0A73DC;
+  --img-bg:#fff; --cta-bg:#191919; --cta-text:#fff; --gnb-bg:rgba(255,255,255,0.85); --label-bg:#f5f5f5; --label-text:#999; --label-border:transparent;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    --line:#2a2a2a; --text:#e8e8e8; --text2:#ccc; --text3:#aaa; --text4:#888; --text5:#777;
+    --surface:#1a1a1a; --page:#111; --link-bg:rgba(60,140,240,0.12); --link-border:rgba(60,140,240,0.15); --link-text:#6ab0ff;
+    --img-bg:#1a1a1a; --cta-bg:#e8e8e8; --cta-text:#111; --gnb-bg:rgba(26,26,26,0.85); --label-bg:#2a2a2a; --label-text:#777; --label-border:transparent;
+  }
+}
+html,body { width:100%; background:var(--surface); }
+body { font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif; color:var(--text); }
+.page { width:100%; background:#fff; }
+.card { width:100%; max-width:100%; background:var(--surface); border-radius:8px; }
+.header { padding:28px 20px 24px; border-bottom:1px solid var(--line); }
+.header h1 { font-size:clamp(24px,3vw,30px); font-weight:600; line-height:1.2; letter-spacing:-0.02em; }
+.header-meta { margin-top:14px; font-size:16px; color:var(--text4); font-weight:500; line-height:1.6; }
+.article-wrap { padding:0 20px 0; }
+.article-item { padding:24px 0 28px; border-bottom:1px solid var(--line); }
+.article-item:last-of-type { border-bottom:0; padding-bottom:20px; }
+.article-label { display:inline-block; margin-bottom:14px; padding:7px 10px; background:var(--surface); border:1px solid var(--line); border-radius:8px; font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--text5); }
+.article-title { font-size:clamp(24px,2.7vw,30px); font-weight:700; line-height:1.33; margin-bottom:10px; letter-spacing:-0.02em; word-break:keep-all; }
+.article-summary { font-size:clamp(15px,1.8vw,17px); font-weight:500; line-height:1.65; color:var(--text3); margin-bottom:18px; word-break:keep-all; }
+.image-frame { margin-bottom:18px; overflow:hidden; border:1px solid var(--line); border-radius:8px; background:var(--img-bg); }
+.article-image { width:100%; height:auto; display:block; background:var(--img-bg); border:0; border-radius:8px; object-fit:contain; object-position:center center; }
+.no-thumb { width:100%; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; background:var(--page); color:var(--text5); font-size:14px; }
+.summary-label, .link-label { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text5); margin-bottom:10px; }
+.bullet-list { list-style:none; display:grid; gap:10px; margin-bottom:18px; }
+.bullet-item { font-size:clamp(14px,1.8vw,16px); line-height:1.72; color:var(--text2); padding-left:16px; position:relative; word-break:keep-all; }
+.bullet-item::before { content:'·'; position:absolute; left:0; top:0; color:var(--text4); font-weight:700; }
+.link-box { display:block; padding:14px 16px; border:1px solid var(--link-border); border-radius:8px; background:var(--link-bg); }
+.article-link { display:block; font-size:14px; line-height:1.75; color:var(--link-text); text-decoration:none; word-break:break-all; }
+.article-link:hover { text-decoration:underline; }
+@media (max-width:767px) { .article-summary,.bullet-item{font-size:17px;} }
+@media (min-width:768px) {
+  html,body{background:var(--page);} .page{background:var(--page);padding:28px;}
+  .card{max-width:980px;margin:0 auto;border:1px solid var(--line);background:var(--surface);border-radius:8px;}
+  .header{padding:40px 32px 32px;} .article-wrap{padding:0 32px 0;} .article-item{padding:28px 0 32px;}
+  .article-item:last-of-type{padding-bottom:40px;}
+}
+@media (min-width:1200px) {
+  .page{padding:36px;}
+  .card{max-width:1320px;}
+  .header{padding:48px 40px 36px;}
+  .article-wrap{
+    padding:0 40px 40px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap: 40px;
+  }
+  .article-item{ padding:28px 0 32px; }
+  /* 데스크탑에서 인트로가 카드 전체 폭으로 늘어나 한 줄이 지나치게 길어지는 것 방지.
+     텍스트(.digest-summary)에만 폭을 제한해 행 길이를 읽기 좋게 줄인다.
+     컨테이너(.digest-intro)와 하단 디바이더(border-bottom)는 전체 폭을 유지해
+     아래 기사 행과 정렬되게 한다. */
+  .digest-summary{ max-width:900px; }
+}
+@media (min-width: 1200px) {
+  .image-frame { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: var(--img-bg); }
+  .image-frame .article-image { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center center; }
+}
+@media (max-width: 1199px) {
+  .image-frame { aspect-ratio: auto; }
+  .image-frame .article-image { width: 100%; height: auto; display: block; object-fit: contain; object-position: center center; }
+}
+@media (min-width: 1200px) {
+  .article-item:nth-last-child(-n+2) { border-bottom: none !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+}
+@media (min-width: 1600px) {
+  .card { max-width: 1800px; }
+  .article-wrap { grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); }
+  .article-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line) !important; padding-bottom: 32px !important; margin-bottom: 0 !important; }
+  .article-item:nth-last-child(-n+2) { border-bottom: none !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+}
+.link-box a, .link-url, .article-link, .url-text {
+  display: block !important; width: 100% !important; min-width: 0 !important;
+  overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important;
+}
+.agit-cta { margin: 0 20px; border-top: 1px solid var(--line); padding: 20px 0 28px; text-align: center; }
+.agit-cta-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; background: var(--cta-bg); color: var(--cta-text) !important; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.agit-cta-btn:hover { opacity: 0.8; }
+@media (min-width: 768px) { .agit-cta { margin: 0 40px; padding: 40px 0 32px; } .agit-cta-btn { display: inline-flex; width: auto; padding: 0 24px; } }
+@media (min-width: 1200px) { .agit-cta { padding: 40px 0 36px; } }
+/*GNB-CSS-START*/html{scroll-padding-top:var(--gnb-h,55px);scroll-behavior:smooth;}html,body,.toc-list{scrollbar-width:none;-ms-overflow-style:none;}html::-webkit-scrollbar,body::-webkit-scrollbar,.toc-list::-webkit-scrollbar{display:none;width:0;height:0;}body{padding-top:var(--gnb-h,55px);}:root{--gnb-bg:rgba(255,255,255,0.32);--gnb-date-color:rgba(25,25,25,0.48);}@media (prefers-color-scheme:dark){:root{--gnb-bg:rgba(26,26,26,0.32);--gnb-date-color:rgba(232,232,232,0.48);}}.gnb{position:fixed;top:0;left:0;right:0;z-index:100;height:55px;background:var(--gnb-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;}.gnb-inner{position:absolute;top:0;left:0;right:0;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:auto;}.gnb-brand{display:flex;flex-direction:row;align-items:center;gap:6px;color:var(--text);text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;}.gnb-brand-name{font-family:'Pretendard',inherit;font-weight:700;font-size:18px;line-height:normal;}.gnb-date{font-family:'Pretendard',inherit;font-weight:600;font-size:14px;line-height:normal;color:var(--gnb-date-color);font-variant-numeric:tabular-nums;}.gnb-toc-btn{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;background:var(--text);border:0;border-radius:999px;box-shadow:0 0 32px rgba(0,0,0,0.02);cursor:pointer;font-family:inherit;color:var(--surface);line-height:1;transition:opacity 0.18s;-webkit-tap-highlight-color:transparent;}@media (hover:hover){.gnb-toc-btn:hover{opacity:0.85;}}.gnb-toc-btn:active{opacity:0.75;}.gnb-toc-label{font-weight:500;font-size:13px;}.gnb-toc-progress{display:inline-flex;align-items:center;background:transparent;padding:0;border-radius:0;color:inherit;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;letter-spacing:0.28px;}.gnb-progress-fill{position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--text);transition:width 0.1s linear;pointer-events:none;}body.toc-open{overflow:hidden;}.toc-panel{position:fixed;inset:0;z-index:300;visibility:hidden;pointer-events:none;}.toc-panel.open{visibility:visible;pointer-events:auto;}.toc-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);opacity:0;transition:opacity 0.25s ease;}.toc-panel.open .toc-overlay{opacity:1;}.toc-drawer{position:absolute;top:0;left:0;right:0;bottom:0;background:var(--surface);transform:translateY(100%);transition:transform 0.38s cubic-bezier(0.32,0.72,0,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);}.toc-panel.open .toc-drawer{transform:translateY(0);}.toc-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 14px;flex-shrink:0;}.toc-title{font-size:18px;font-weight:700;letter-spacing:-0.01em;color:var(--text);}.toc-close{background:transparent;border:0;font-size:28px;cursor:pointer;color:var(--text2);padding:0 6px;line-height:1;font-family:inherit;}.toc-close:hover{color:var(--text);}.toc-list{list-style:none;padding:4px 12px 32px;margin:0;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;}.toc-list li{margin:0;}.toc-item{display:flex;gap:14px;align-items:flex-start;padding:14px 14px;text-decoration:none;color:inherit;border-radius:10px;opacity:0;transform:translateY(20px);transition:opacity 0.4s ease,transform 0.5s cubic-bezier(0.32,0.72,0,1),background-color 0.18s,color 0.18s;}.toc-panel.open .toc-item{opacity:1;transform:translateY(0);}.toc-item:hover{background:var(--page);}.toc-num{font-size:16px;line-height:1.5;font-weight:500;color:rgba(0,0,0,0.32);flex-shrink:0;min-width:24px;font-variant-numeric:tabular-nums;}.toc-text{font-size:16px;line-height:1.5;color:rgba(0,0,0,0.32);word-break:keep-all;font-weight:500;}@media (prefers-color-scheme:dark){.toc-num,.toc-text{color:rgba(255,255,255,0.32);}}.toc-item.active .toc-num,.toc-item.active .toc-text{color:var(--text);font-weight:700;}.article-label{display:block;margin-bottom:10px;padding:0;background:transparent;border:0;border-radius:0;font-size:15px;font-weight:700;letter-spacing:0.04em;color:var(--text);font-variant-numeric:tabular-nums;line-height:1;text-transform:none;}.link-box{padding:8px 12px;}.agit-cta{display:flex;gap:10px;margin:0 20px;border-top:1px solid var(--line);padding:20px 0 28px;text-align:left;}.back-to-top,.agit-cta-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;width:auto;height:44px;padding:0 16px;background:var(--text);color:var(--surface) !important;border:0;border-radius:8px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;letter-spacing:-0.01em;transition:opacity 0.18s;-webkit-tap-highlight-color:transparent;}@media (hover:hover){.back-to-top:hover,.agit-cta-btn:hover{opacity:0.85;}}.back-to-top:active,.agit-cta-btn:active{opacity:0.75;}.back-to-top:focus,.agit-cta-btn:focus{outline:none;}.back-to-top:focus-visible,.agit-cta-btn:focus-visible{outline:2px solid var(--text2);outline-offset:2px;}@media (min-width:768px){html,body{background:var(--surface);}.card{border:0;border-radius:0;}}@media (min-width:768px){.gnb-inner{padding:14px 32px;}.toc-drawer{left:auto;width:420px;max-width:92vw;transform:translateX(100%);border-left:1px solid var(--line);box-shadow:-12px 0 40px rgba(0,0,0,0.12);}.toc-panel.open .toc-drawer{transform:translateX(0);}.toc-item{transform:translateX(30px);}.toc-panel.open .toc-item{transform:translateX(0);}.toc-header{padding:22px 24px 16px;}.toc-title{font-size:20px;}.toc-list{padding:4px 16px 40px;}.agit-cta{margin:0 32px;padding:32px 0 32px;gap:12px;}.back-to-top,.agit-cta-btn{height:48px;font-size:14px;}}.digest-intro{padding:20px 0 28px;border-bottom:1px solid var(--line);}.digest-meta{display:flex;gap:8px;font-size:13px;color:var(--text4);margin:0 0 14px;font-weight:500;font-variant-numeric:tabular-nums;}.digest-summary{font-size:17px;line-height:1.6;color:var(--text);letter-spacing:-0.01em;word-break:keep-all;margin:0;}@media (min-width:768px){.digest-intro{padding:32px 0 36px;}.digest-summary{font-size:18px;}}.pc-fabs{display:none;}@media (min-width:1200px){.gnb-inner{max-width:1320px;margin-left:auto;margin-right:auto;padding:0 40px;bottom:0;}.agit-cta{display:none;}.pc-fabs{display:grid;grid-template-columns:max-content;justify-items:stretch;gap:10px;position:fixed;bottom:32px;right:max(32px,calc(50vw - 620px));z-index:50;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity 0.25s,transform 0.25s;}.pc-fabs.visible{opacity:1;transform:translateY(0);pointer-events:auto;}.pc-fab{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px 0 18px;background:var(--text);color:var(--surface);border:0;border-radius:999px;font-family:'Pretendard',inherit;font-size:15px;font-weight:700;letter-spacing:-0.15px;cursor:pointer;text-decoration:none;box-shadow:0 6px 6px rgba(0,0,0,0.08);transition:opacity 0.18s,transform 0.18s,box-shadow 0.18s;-webkit-tap-highlight-color:transparent;}.pc-fab svg{flex-shrink:0;display:block;}.pc-fab:hover{opacity:0.92;transform:translateY(-1px);box-shadow:0 8px 12px rgba(0,0,0,0.12);}.pc-fab:active{opacity:0.85;transform:translateY(0);box-shadow:0 4px 4px rgba(0,0,0,0.06);}.digest-intro{grid-column:1 / -1;padding:36px 0 40px;}.article-item{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 8;}.article-item > *{min-width:0;}}@media (min-width:1600px){.gnb-inner{max-width:1800px;margin-left:auto;margin-right:auto;}.pc-fabs{right:max(32px,calc(50vw - 860px));}}@media (prefers-color-scheme:dark) and (min-width:1200px){.pc-fab{box-shadow:0 6px 12px rgba(0,0,0,0.5);}}.article-title.clickable-link,.article-summary.clickable-link,.image-frame.clickable-link,.bullet-list.clickable-link{cursor:pointer;}:root{--gnb-flash-bg:rgba(0,0,0,0.08);}@media (prefers-color-scheme:dark){:root{--gnb-flash-bg:rgba(255,255,255,0.08);}}@keyframes article-flash{0%{opacity:1;}100%{opacity:0;}}@media (min-width:1200px){.article-item{position:relative;isolation:isolate;}.article-item.flash-target::before{content:'';position:absolute;inset:0 -16px;background:var(--gnb-flash-bg);border-radius:8px;z-index:-1;pointer-events:none;animation:article-flash 2.5s ease-out forwards;}}/*GNB-CSS-END*/</style></head><body><!--GNB-HTML-START--><nav class="gnb"><div class="gnb-inner"><a href="#top" class="gnb-brand" data-gnb-top><span class="gnb-brand-name">트렌드림</span><span class="gnb-date"></span></a><button class="gnb-toc-btn" type="button" aria-expanded="false" aria-controls="toc-panel"><span class="gnb-toc-label">목차</span><span class="gnb-toc-progress"><span class="cur">1</span>/<span class="tot">0</span></span></button></div><div class="gnb-progress-fill"></div></nav><aside id="toc-panel" class="toc-panel" aria-hidden="true"><div class="toc-overlay"></div><div class="toc-drawer"><div class="toc-header"><span class="toc-title">목차</span><button type="button" class="toc-close" aria-label="목차 닫기">×</button></div><ol class="toc-list"></ol></div></aside><!--GNB-HTML-END--><div class="card"><main class="article-wrap article-list">
+<section class="digest-intro" data-static-intro><div class="digest-meta"><span>8개 기사</span><span>·</span><span>약 4분 읽기</span></div><p class="digest-summary">마이크로소프트가 2027년 6월 To Do를 닫으면서 10년 쌓인 할 일을 새 앱으로 옮겨주지 않기로 했어요. 내 데이터가 결국 회사 사정에 달려 있다는 걸 보여준 셈이에요. 국내 AI 비서 피클은 이용자 계정으로 대신 로그인해 한 달 만에 40만 명을 모았지만, 플랫폼은 상대가 사람인지조차 가려내지 못해요. 계정과 데이터의 주인을 다시 따져볼 때예요.</p></section>
+<script id="agit-digest-data" type="application/json">{"intro": "마이크로소프트가 2027년 6월 To Do를 닫으면서 10년 쌓인 할 일을 새 앱으로 옮겨주지 않기로 했어요. 내 데이터가 결국 회사 사정에 달려 있다는 걸 보여준 셈이에요. 국내 AI 비서 피클은 이용자 계정으로 대신 로그인해 한 달 만에 40만 명을 모았지만, 플랫폼은 상대가 사람인지조차 가려내지 못해요. 계정과 데이터의 주인을 다시 따져볼 때예요.", "articles": [{"num": 1, "title": "마이크로소프트, 대체 앱 없이 To Do 종료한다", "headline": "마이크로소프트가 대체 앱 없이 To Do를 종료한다", "so_what": "내보내기 형식조차 아직 정해지지 않았어요. 업무 도구를 고를 때 '나갈 때 데이터를 들고 나올 수 있나'가 기능만큼 중요한 기준이 됐어요.", "link": "https://finance.yahoo.com/technology/articles/microsoft-shutting-down-popular-app-161700370.html", "thumb": "thumb-1.webp"}, {"num": 2, "title": "Base Design, 비자를 '다음 세대'를 위해 리브랜딩하다", "headline": "비자가 워드마크에서 V만 잘라 새 심볼로 만들었다", "so_what": "워드마크는 두고 V만 떼어 쓰는 방식이에요. 탭 결제처럼 몇 초만 보이는 화면이 늘수록 브랜드도 가장 작은 단위로 알아보게 설계해야 한다는 신호예요.", "link": "https://www.dezeen.com/2026/11/26/visa-logo-redesign-base-design/", "thumb": "thumb-2.webp"}, {"num": 3, "title": "한 달 새 40만 명이 쓴 AI 에이전트 '피클', 깊어지는 플랫폼의 고민", "headline": "AI 비서 피클이 한 달 만에 40만 명을 모았다", "so_what": "별도 연동 없이 화면을 보고 클릭하는 방식이라 어떤 서비스든 대상이 될 수 있어요. 내 서비스의 사용자가 사람이 아닐 때를 가정한 설계가 필요해졌어요.", "link": "https://byline.network/2026/11/27_2918273/?ref=surfit.io", "thumb": "thumb-3.webp"}, {"num": 4, "title": "사파리 27.3 베타, 세로 탭과 웹사이트용 적응형 다크 모드 추가", "headline": "사파리가 밝은 웹페이지를 알아서 다크 모드로 바꾼다", "so_what": "브라우저가 밝은 사이트를 알아서 어둡게 바꿔 보여줄 수 있게 됐어요. 내 사이트가 의도와 다르게 보이지 않도록 색 지정 설정을 미리 점검해 둘 때예요.", "link": "https://designcompass.org/2026/11/27/safari-vertical-tabs-adaptive-dark-mode/", "thumb": "thumb-4.webp"}, {"num": 5, "title": "구글, 계정 정지 줄이려 SMS 인증을 대폭 확대한다", "headline": "구글이 계정 정지 오탐을 줄이려 SMS 인증을 늘린다", "so_what": "오래 안 쓴 계정에서 평소와 다른 행동 하나로도 정지될 수 있었어요. 자동 차단에는 SMS처럼 빠르게 풀 수 있는 복구 동선이 함께 설계돼야 한다는 걸 보여줘요.", "link": "https://9to5google.com/2026/11/29/google-account-suspensions-sms/", "thumb": "thumb-5.webp"}, {"num": 6, "title": "BMW가 CarPlay Ultra를 지원하지 않는 이유", "headline": "BMW가 데이터 보안을 이유로 CarPlay Ultra를 거부했다", "so_what": "BMW는 기본 CarPlay는 남기되 계기판까지 내주지는 않겠다는 입장이에요. 화면 전체를 누가 쥐느냐가 곧 사용자 경험과 데이터의 주도권 싸움이라는 걸 보여줘요.", "link": "https://9to5mac.com/2026/11/28/bmw-carplay-ultra-support/", "thumb": "thumb-6.webp"}, {"num": 7, "title": "피그마, FigJam·Slides에 에이전트 도입해 보드 정리와 발표 자료 제작 지원", "headline": "피그마가 피그잼과 슬라이드에 에이전트를 넣었다", "so_what": "같은 인터뷰 기록이 보드로도, 발표 초안으로도 정리돼요. 리서치에서 리뷰, 공유까지 이어지는 중간 정리 작업을 이제 에이전트에게 맡겨볼 수 있게 됐어요.", "link": "https://designcompass.org/2026/11/27/figma-agent-figjam-slides/", "thumb": "thumb-7.webp"}, {"num": 8, "title": "Product Engineer 파일럿 회고: 7일 만에 만든 기능을 다섯 달 뒤에 내리기까지", "headline": "요기요는 7일 만에 만든 기능을 다섯 달 뒤 내렸다", "so_what": "본문은 직접 확인해야 하지만, 빨리 만드는 것만으로는 부족하다는 메시지가 분명해요. 다음 기능을 만들기 전에 '어떤 숫자면 성공인지'부터 적어볼 만해요.", "link": "https://techblog.yogiyo.co.kr/product-engineer-%ED%8C%8C%EC%9D%BC%EB%9F%BF-%ED%9A%8C%EA%B3%A0-7%EC%9D%BC-%EB%A7%8C%EC%97%90-%EB%A7%8C%EB%93%A0-%EA%B8%B0%EB%8A%A5%EC%9D%84-%EB%8B%A4%EC%84%AF-%EB%8B%AC-%EB%92%A4%EC%97%90-%EB%82%B4%EB%A6%AC%EA%B8%B0%EA%B9%8C%EC%A7%80-91a3af71a2a4?source=rss----c1b33ccbbc42---4&ref=surfit.io", "thumb": null}]}</script>
+<article id="article-1" class="article-item">
+<div class="article-label">ARTICLE 01</div>
+<h2 class="article-title">마이크로소프트, 대체 앱 없이 To Do 종료한다</h2>
+<p class="article-summary">MS To Do, 2027년 6월 종료.</p>
+<div class="image-frame"><img class="article-image" src="thumb-1.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">마이크로소프트가 약 10년간 이어온 할 일 앱 To Do를 2027년 6월 30일 종료해요. 윈도우, 맥, 안드로이드, iOS, 웹의 업무·학교 계정과 개인 계정이 모두 대상이에요.</li>
+<li class="bullet-item">기존 할 일과 목록은 새 Planner 개인 작업 경험으로 이전되지 않아요. 내보내기 옵션은 제공 예정이지만 형식과 방법은 아직 공개되지 않았고, 내보내도 자동 이전은 안 돼요.</li>
+<li class="bullet-item">Planner는 업무·학교 계정의 주된 작업 관리 공간이 되고, 개인 계정 사용자는 직접 대체할 마이크로소프트 앱이 없어요. 서비스와 API 폐지 시점도 아직 알려지지 않았어요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://finance.yahoo.com/technology/articles/microsoft-shutting-down-popular-app-161700370.html" target="_blank">https://finance.yahoo.com/technology/articles/microsoft-shutting-down-popular-app-161700370.html</a></div>
+</article>
+<article id="article-2" class="article-item">
+<div class="article-label">ARTICLE 02</div>
+<h2 class="article-title">Base Design, 비자를 '다음 세대'를 위해 리브랜딩하다</h2>
+<p class="article-summary">비자의 V 심볼과 전용 서체 도입.</p>
+<div class="image-frame"><img class="article-image" src="thumb-2.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">Base Design이 비자의 브랜드 아이덴티티를 갱신했어요. 2021년 워드마크는 그대로 두고, 워드마크에서 V만 잘라낸 짧은 심볼과 새 서체 Visa Sans를 만들었어요.</li>
+<li class="bullet-item">V 심볼은 신용카드와 디지털 플랫폼에 쓰이고, 컬러 바 형태의 히어로 그래픽이 포스터와 텍스트 프레임에 활용돼요. Visa Sans는 V의 둥근 모서리를 닮은 둥근 형태예요.</li>
+<li class="bullet-item">탭 결제나 체크아웃처럼 브랜드가 '잠깐'만 노출되는 접점을 염두에 둔 설계예요. 월마트, 구글처럼 점진적 변화를 택한 흐름이며, 급격히 바꿨다 철회한 크래커 배럴과 대비돼요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://www.dezeen.com/2026/11/26/visa-logo-redesign-base-design/" target="_blank">https://www.dezeen.com/2026/11/26/visa-logo-redesign-base-design/</a></div>
+</article>
+<article id="article-3" class="article-item">
+<div class="article-label">ARTICLE 03</div>
+<h2 class="article-title">한 달 새 40만 명이 쓴 AI 에이전트 '피클', 깊어지는 플랫폼의 고민</h2>
+<p class="article-summary">피클 확산과 플랫폼의 대응 고민.</p>
+<div class="image-frame"><img class="article-image" src="thumb-3.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">AI 비서 '피클'이 국내 출시 한 달 만에 월간 활성 이용자 약 40만 명에 이르렀어요. 식당 예약 전화, 고객센터 문의, 이벤트 응모 등 이용자 대신 외부 서비스에서 작업을 수행해요.</li>
+<li class="bullet-item">가상 브라우저로 사람처럼 화면을 보고 클릭하는 CUA 방식이라 별도 연동 없이 작동하지만, 계정 정보를 맡겨야 해요. 연동 해제와 데이터 삭제 문제, 10명 내외 운영팀의 보안 대응 우려도 나와요.</li>
+<li class="bullet-item">피클은 AI임을 밝히지 않고 이용자 계정으로 로그인하는 것으로 알려져, 플랫폼이 사람과 AI를 구분하기 어려워요. 매크로 탐지 중심 정책과 사업 모델을 다시 점검해야 하는 상황이에요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://surfit.io/link/lD1g9" target="_blank">https://surfit.io/link/lD1g9</a></div>
+</article>
+<article id="article-4" class="article-item">
+<div class="article-label">ARTICLE 04</div>
+<h2 class="article-title">사파리 27.3 베타, 세로 탭과 웹사이트용 적응형 다크 모드 추가</h2>
+<p class="article-summary">사파리 세로 탭과 적응형 다크 모드.</p>
+<div class="image-frame"><img class="article-image" src="thumb-4.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">애플이 사파리 27.3 베타에 세로 탭을 넣었어요. 열어 둔 페이지가 화면 왼쪽에 쌓이고, 좁게 두면 사이트 아이콘만, 넓히면 페이지 제목도 보여요. 아이폰, 아이패드, 맥에서 쓸 수 있어요.</li>
+<li class="bullet-item">적응형 다크 모드는 다크 모드 기기에서 밝은 웹페이지를 열 때 작동해요. 사용자가 적용하면 배경을 어둡게 바꾸고 글자 대비, 로고와 벡터 그래픽 색, 그림자와 밝기 차이까지 조정해요.</li>
+<li class="bullet-item">적용 여부는 사이트마다 정할 수 있어요. 자체 다크 모드나 어두운 디자인이 있는 사이트는 그대로 유지되고, 개발자는 사이트 색 조합을 그대로 보여주도록 지정할 수 있어요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://designcompass.org/2026/11/27/safari-vertical-tabs-adaptive-dark-mode/" target="_blank">https://designcompass.org/2026/11/27/safari-vertical-tabs-adaptive-dark-mode/</a></div>
+</article>
+<article id="article-5" class="article-item">
+<div class="article-label">ARTICLE 05</div>
+<h2 class="article-title">구글, 계정 정지 줄이려 SMS 인증을 대폭 확대한다</h2>
+<p class="article-summary">구글 계정 정지 오탐 줄이기.</p>
+<div class="image-frame"><img class="article-image" src="thumb-5.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">11월 28일 구글 계정이 정지됐다는 게시물이 화제가 됐어요. 한동안 안 쓴 이메일로 체험 기간 선물을 활성화했다가 봇·다중 계정 의심으로 비활성화됐다는 내용이에요.</li>
+<li class="bullet-item">구글은 Antigravity나 Gemini 사용 때문이 아니라 계정 탈취·악용을 찾는 자동 시스템의 오류였다고 설명했어요. 정책을 어기면 해당 서비스만 차단하며, 오탐은 드물다고 했어요.</li>
+<li class="bullet-item">구글은 오탐을 줄이고 처리 과정을 개선하기 위해 시스템 전반을 점검하고, SMS 인증을 크게 확대한다고 밝혔어요. 보통 SMS로 빠르게 해결되며, 안 되면 이의 신청 절차가 있어요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://9to5google.com/2026/11/29/google-account-suspensions-sms/" target="_blank">https://9to5google.com/2026/11/29/google-account-suspensions-sms/</a></div>
+</article>
+<article id="article-6" class="article-item">
+<div class="article-label">ARTICLE 06</div>
+<h2 class="article-title">BMW가 CarPlay Ultra를 지원하지 않는 이유</h2>
+<p class="article-summary">BMW, 데이터 보안 이유로 CarPlay Ultra 거부.</p>
+<div class="image-frame"><img class="article-image" src="thumb-6.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">BMW 디지털 기술 매니저 클라우디아 마이어는 사용자 데이터를 자체 보유해 안전하게 지키려는 철학 때문에 CarPlay Ultra를 도입하지 않는다고 밝혔어요.</li>
+<li class="bullet-item">BMW는 지난해에도 UI/UX 개발 책임자가 '그리 흥미롭지 않다'며 자사 화면 구성이 더 뛰어나다고 말했어요. 다만 기본 CarPlay와 안드로이드 오토 지원은 GM과 달리 유지할 계획이에요.</li>
+<li class="bullet-item">CarPlay Ultra는 아직 애스턴마틴에서만 쓸 수 있어요. 올해 하반기 현대·기아 신형 모델에 들어온다는 블룸버그 보도가 있었지만 실현 여부는 아직 불확실해요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://9to5mac.com/2026/11/28/bmw-carplay-ultra-support/" target="_blank">https://9to5mac.com/2026/11/28/bmw-carplay-ultra-support/</a></div>
+</article>
+<article id="article-7" class="article-item">
+<div class="article-label">ARTICLE 07</div>
+<h2 class="article-title">피그마, FigJam·Slides에 에이전트 도입해 보드 정리와 발표 자료 제작 지원</h2>
+<p class="article-summary">피그잼·슬라이드에 피그마 에이전트.</p>
+<div class="image-frame"><img class="article-image" src="thumb-7.webp" alt="썸네일"></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">피그마가 11월 23일 피그잼과 피그마 슬라이드에 에이전트를 도입했어요. 디자인 파일, 회의 기록, 리서치 노트 등 팀이 쓰던 자료를 불러올 수 있고, 같은 인터뷰 기록도 제품에 따라 보드나 발표 초안으로 정리돼요.</li>
+<li class="bullet-item">피그잼에서는 메모를 주제별로 묶고 조사 결과를 고객 여정 지도로 만들어요. 리뷰 전에는 시안 옆에 지난 피드백과 미답변 질문을 놓고, 리뷰 후에는 담당자와 기한이 있는 표로 정리해요.</li>
+<li class="bullet-item">슬라이드에서는 개요와 브랜드 템플릿으로 첫 장표를 만들고, 내용이 많은 장을 나누거나 청중에 맞춘 발표자 노트를 요청할 수 있어요. 파일 첨부와 커넥터 연결을 모두 지원해요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://designcompass.org/2026/11/27/figma-agent-figjam-slides/" target="_blank">https://designcompass.org/2026/11/27/figma-agent-figjam-slides/</a></div>
+</article>
+<article id="article-8" class="article-item">
+<div class="article-label">ARTICLE 08</div>
+<h2 class="article-title">Product Engineer 파일럿 회고: 7일 만에 만든 기능을 다섯 달 뒤에 내리기까지</h2>
+<p class="article-summary">성공 기준 없이 만든 기능의 회고.</p>
+<div class="image-frame"><div class="no-thumb">썸네일 없음</div></div>
+<div class="summary-label">SUMMARY</div>
+<ul class="bullet-list">
+<li class="bullet-item">요기요 기술 블로그의 회고 글로, 피드에는 '어떤 숫자면 성공인지 정하지 않고 만들었다'는 부제가 달려 있어요. 7일 만에 만든 기능을 다섯 달 뒤 내린 과정을 다뤄요.</li>
+<li class="bullet-item">본문은 클라우드플레어 보안 확인 화면만 수집돼 읽을 수 없었어요. 그래서 파일럿의 구체적 내용이나 수치는 확인할 수 없고, 제목과 피드 요약에 나온 내용만 확인돼요.</li>
+<li class="bullet-item">제목만 보면 빠른 제작보다 성공 지표를 먼저 정하는 일이 중요하다는 문제의식이 읽혀요. 다만 구체적 교훈은 원문에서 직접 확인해야 해요.</li>
+</ul>
+<div class="link-label">LINK</div>
+<div class="link-box"><a class="article-link" href="https://surfit.io/link/VGl4o" target="_blank">https://surfit.io/link/VGl4o</a></div>
+</article>
+
+</main><div class="agit-cta"><a class="agit-cta-btn" href="https://kakao.agit.in/g/300044281/wall">트렌드림 아지트</a></div></div><!--GNB-JS-START--><script>(function(){
+// Naver-style trick: set theme-color content to empty so iOS Safari renders
+// status bar transparent over page content (instead of solid theme-color tint).
+var tcs=document.querySelectorAll('meta[name="theme-color"]');
+for(var i=0;i<tcs.length;i++)tcs[i].setAttribute('content','');
+if(!tcs.length){
+var m=document.createElement('meta');m.setAttribute('name','theme-color');m.setAttribute('content','');document.head.appendChild(m);
+}
+var arts=document.querySelectorAll('.article-item');
+if(!arts.length)return;
+// PC FAB: 우하단 floating "맨위로" + "아지트로 →" (1200+ only, scroll-to-show)
+if(!document.querySelector('.pc-fabs')){
+var agitBtn=document.querySelector('.agit-cta-btn');
+var agitHref=agitBtn?agitBtn.getAttribute('href'):'#';
+var fabs=document.createElement('div');
+fabs.className='pc-fabs';
+fabs.setAttribute('aria-hidden','true');
+var upSvg='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1V15M13 6L8 1L3 6"/></svg>';
+var returnSvg='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 5L6 8"/><path d="M3 5H10C10.7956 5 11.5587 5.31607 12.1213 5.87868C12.6839 6.44129 13 7.20435 13 8V14"/></svg>';
+fabs.innerHTML='<button class="pc-fab" type="button" data-pc-top>'+upSvg+'<span>맨 위로</span></button><a class="pc-fab" href="'+agitHref+'">'+returnSvg+'<span>아지트로</span></a>';
+document.body.appendChild(fabs);
+var pcTop=fabs.querySelector('[data-pc-top]');
+if(pcTop)pcTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});pcTop.blur();});
+function checkPcScroll(){if(window.scrollY>200){fabs.classList.add('visible');}else{fabs.classList.remove('visible');}}
+window.addEventListener('scroll',checkPcScroll,{passive:true});
+checkPcScroll();
+}
+// Insert digest intro at top of article-wrap (count + reading time)
+var artWrap=document.querySelector('.article-wrap');
+if(artWrap&&!document.querySelector('.digest-intro')){
+var totalChars=0;
+for(var ai=0;ai<arts.length;ai++)totalChars+=(arts[ai].textContent||'').length;
+var readMins=Math.max(1,Math.round(totalChars/700));
+var titles=[];
+for(var ti=0;ti<Math.min(arts.length,3);ti++){var tt=arts[ti].querySelector('.article-title');if(tt)titles.push(tt.textContent.trim());}
+var summaryText=titles.length>0?titles.join(', ')+' 등 '+arts.length+'개의 이야기를 담았어요.':'오늘의 '+arts.length+'개 기사를 확인해보세요.';
+var intro=document.createElement('section');
+intro.className='digest-intro';
+intro.innerHTML='<div class="digest-meta"><span>'+arts.length+'개 기사</span><span>·</span><span>약 '+readMins+'분 읽기</span></div><p class="digest-summary">'+summaryText+'</p>';
+artWrap.insertBefore(intro,artWrap.firstElementChild);
+}
+var gnb=document.querySelector('.gnb');
+var tocList=document.querySelector('.toc-list');
+var tocBtn=document.querySelector('.gnb-toc-btn');
+var tocPanel=document.getElementById('toc-panel');
+var tocClose=document.querySelector('.toc-close');
+var tocOverlay=document.querySelector('.toc-overlay');
+var curEl=document.querySelector('.gnb-toc-progress .cur');
+var totEl=document.querySelector('.gnb-toc-progress .tot');
+var brand=document.querySelector('[data-gnb-top]');
+var dateEl=document.querySelector('.gnb-date');
+var DAYS=['일','월','화','수','목','금','토'];
+var pm=location.pathname.match(/(\d{4})-(\d{2})-(\d{2})/);
+if(pm&&dateEl){
+var y=parseInt(pm[1],10),mo=parseInt(pm[2],10),d=parseInt(pm[3],10);
+var dow=DAYS[new Date(y,mo-1,d).getDay()];
+dateEl.textContent=(y%100)+'.'+mo+'.'+d+' ('+dow+')';
+}
+function updateGnbH(){var g=document.querySelector('.gnb');if(g){document.documentElement.style.setProperty('--gnb-h',g.offsetHeight+'px');}}
+updateGnbH();
+window.addEventListener('resize',updateGnbH);
+var progressFill=document.querySelector('.gnb-progress-fill');
+function updateProgress(){
+if(!progressFill)return;
+var d=document.documentElement;
+var total=d.scrollHeight-window.innerHeight;
+var cur=window.scrollY||d.scrollTop;
+var pct=total>0?Math.min(100,(cur/total)*100):0;
+progressFill.style.width=pct+'%';
+}
+updateProgress();
+window.addEventListener('scroll',updateProgress,{passive:true});
+window.addEventListener('resize',updateProgress);
+arts.forEach(function(art,i){
+art.id='article-'+(i+1);
+var num='#'+(i+1);
+var lbl=art.querySelector('.article-label');
+if(lbl)lbl.textContent=num;
+var t=art.querySelector('.article-title');
+var title=t?t.textContent.trim():'Article '+(i+1);
+var li=document.createElement('li');
+var a=document.createElement('a');
+a.href='#article-'+(i+1);a.className='toc-item';
+var ns=document.createElement('span');ns.className='toc-num';ns.textContent=num;
+var ts=document.createElement('span');ts.className='toc-text';ts.textContent=title;
+a.appendChild(ns);a.appendChild(ts);li.appendChild(a);tocList.appendChild(li);
+// 제목/썸네일/요약 영역도 원문 링크로 이동
+var lk=art.querySelector('.article-link');
+var url=lk?lk.getAttribute('href'):'';
+if(url){
+var targets=['.article-title','.article-summary','.image-frame','.bullet-list'];
+for(var ti2=0;ti2<targets.length;ti2++){
+var el=art.querySelector(targets[ti2]);
+if(!el)continue;
+el.classList.add('clickable-link');
+el.addEventListener('click',function(u){return function(e){
+if(window.getSelection&&window.getSelection().toString().length>0)return;
+window.open(u,'_blank','noopener');
+};}(url));
+}
+}
+});
+totEl.textContent=arts.length;
+// 외부 hash 진입 / 페이지 내 목차 클릭 모두에서 타깃 카드 flash
+function flashTarget(){if(!location.hash)return;var t=document.querySelector(location.hash);if(!t||!t.classList||!t.classList.contains('article-item'))return;t.classList.remove('flash-target');void t.offsetWidth;t.classList.add('flash-target');}
+if(location.hash){var tgt=document.querySelector(location.hash);if(tgt)setTimeout(function(){tgt.scrollIntoView();flashTarget();},0);}
+window.addEventListener('hashchange',function(){setTimeout(flashTarget,50);});
+var items=document.querySelectorAll('.toc-item');
+function setOpen(o){
+if(o){
+items.forEach(function(it,i){var d=(0.06+i*0.045)+'s';it.style.transitionDelay=d+','+d+',0s,0s';});
+}else{
+items.forEach(function(it){it.style.transitionDelay='0s';});
+}
+tocPanel.classList.toggle('open',o);
+tocPanel.setAttribute('aria-hidden',!o);
+tocBtn.setAttribute('aria-expanded',o);
+document.body.classList.toggle('toc-open',o);
+}
+tocBtn.addEventListener('click',function(){setOpen(!tocPanel.classList.contains('open'));tocBtn.blur();});
+if(tocClose)tocClose.addEventListener('click',function(){setOpen(false);});
+if(tocOverlay)tocOverlay.addEventListener('click',function(){setOpen(false);});
+tocPanel.addEventListener('click',function(e){if(e.target.closest('a.toc-item'))setOpen(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&tocPanel.classList.contains('open'))setOpen(false);});
+if(brand){brand.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});brand.blur();});}
+function setActive(idx){
+curEl.textContent=idx+1;
+items.forEach(function(it,i){it.classList.toggle('active',i===idx);});
+}
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(entries){
+var vis=entries.filter(function(e){return e.isIntersecting;});
+if(vis.length){
+vis.sort(function(a,b){return a.target.getBoundingClientRect().top-b.target.getBoundingClientRect().top;});
+var idx=Array.prototype.indexOf.call(arts,vis[0].target);
+setActive(idx);
+}
+},{rootMargin:'-30% 0px -55% 0px',threshold:0});
+arts.forEach(function(a){io.observe(a);});
+}
+var cta=document.querySelector('.agit-cta');
+if(cta){
+var bt=document.createElement('button');
+bt.type='button';
+bt.className='back-to-top';
+bt.textContent='맨 위로';
+bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});bt.blur();});
+cta.insertBefore(bt,cta.firstChild);
+var agitBtn=cta.querySelector('.agit-cta-btn');
+if(agitBtn)agitBtn.addEventListener('click',function(){agitBtn.blur();});
+}
+})();</script><!--GNB-JS-END--></body></html>
