@@ -189,6 +189,8 @@ def find_video(date, want_hash):
         if made.isoformat() < (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat():
             break
         d = cache / str(r["databaseId"])
+        if (d / "out/meta.json").exists():
+            d = d / "out"                                   # 산출물에 script_llm.json 이 같이 실리면서 영상이 out/ 아래로 내려갔다(2026-12-01)
         if not (d / "meta.json").exists():
             d.mkdir(parents=True, exist_ok=True)
             try:
@@ -196,7 +198,7 @@ def find_video(date, want_hash):
             except RuntimeError:
                 continue                                    # 다른 날짜 실행
         if not (d / "meta.json").exists() and (d / "out/meta.json").exists():
-            d = d / "out"                                   # 산출물에 script_llm.json 이 같이 실리면서 영상이 out/ 아래로 내려갔다(2026-12-01)
+            d = d / "out"                                   # 방금 받은 산출물
         meta = json.loads((d / "meta.json").read_text())
         if meta.get("date") == date and meta.get("titles_hash") == want_hash:
             return d / "reel.mp4", meta, r["databaseId"]
