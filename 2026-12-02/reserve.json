@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-02",
+  "reserves": [
+    {
+      "title_ko": "애플, 시리 AI 답변에 뉴스 콘텐츠 넣는 언론사 제휴 확대",
+      "one_line": "시리 AI에 언론사 뉴스 제휴 도입.",
+      "summary_1": "애플이 다수 언론사와 상업 제휴를 맺고 시리 AI 답변에 뉴스를 담아요. AP, BBC, CNN, 가디언, 조선일보 등이 참여하고 앞으로 더 늘어날 예정이에요.",
+      "summary_2": "과거와 실시간 보도가 폭넓은 세계 지식 답변에 통합돼요. 답변에는 참고한 출처 링크가 포함돼, 탭하면 해당 언론사 플랫폼에서 더 자세히 읽을 수 있어요.",
+      "summary_3": "시리 AI는 베타로 영어·한국어 등 6개 언어를 iOS 27.2 이상에서 지원해요. EU에서는 아직 쓸 수 없고 13세 미만도 이용할 수 없어요.",
+      "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+      "link": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+      "source": "apple.com",
+      "select_reason": "애플이 언론사들과 상업 제휴를 맺고 Siri AI 답변에 뉴스 콘텐츠를 넣기로 한 AI 정책 발표예요.",
+      "headline": "애플이 시리 AI 답변에 조선일보·BBC 뉴스를 넣는다",
+      "so_what": "AI 답변이 출처 링크로 언론사에 트래픽을 돌려주는 구조예요. 답변 화면에서 출처를 어떻게 보여주느냐가 신뢰를 가르는 설계 포인트가 돼요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "구글, 안티그래비티 약관 개정…계정 정지와 분리하고 지원 인터페이스 허용",
+      "one_line": "안티그래비티 위반 시 구글 계정 영향 없음.",
+      "summary_1": "구글이 안티그래비티 약관을 고쳐, 위반 시 안티그래비티 접근만 정지하고 전체 구글 계정에는 영향이 없다고 밝혔어요. 재활성화를 위한 이의 제기 절차도 생겼어요.",
+      "summary_2": "한 개발자의 계정 정지 사례가 트위터/X에서 화제가 된 뒤의 조치예요. 구글은 계정 정지를 줄이려 SMS 인증 확대도 발표했어요.",
+      "summary_3": "수정 없는 안티그래비티 하네스를 서드파티 UI, 서브에이전트, 헤드리스 CLI, 커스텀 에이전트, MCP 서버 등으로 쓰는 것은 명시적으로 허용돼요. 자격 증명 공유·재판매나 원시 모델 프록시 용도는 제한돼요.",
+      "url": "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/",
+      "link": "https://9to5google.com/2026/11/30/google-antigravity-terms-account-bans/",
+      "source": "9to5google.com",
+      "select_reason": "사용자 계정 정지 사례가 화제가 된 뒤 구글이 Antigravity 약관을 고쳐 계정 정지 범위를 분리한 정책 변경이에요.",
+      "headline": "구글이 안티그래비티 위반자의 구글 계정은 정지하지 않기로 했다",
+      "so_what": "도구 하나 잘못 써서 메일·드라이브까지 잃을 걱정이 줄었어요. 서드파티 UI·MCP 연결도 명시적으로 허용돼 실험할 폭이 넓어져요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "입 다물고 운전하게 하라: 차 안 대화형 AI 집착이 안전을 해칠 수 있다",
+      "one_line": "차량 대화형 AI, 안전 우려 제기.",
+      "summary_1": "자동차 콘텐츠 디자이너인 저자는 차 안 대화형 AI에 대한 집착이 운전을 덜 안전하게 만들 수 있다고 주장해요.",
+      "summary_2": "구글의 Design for Driving에 따르면 운전자가 화면을 이해할 시간은 약 2초예요. 차량 인터페이스는 주의를 끄는 게 아니라 운전자의 주의를 보완해야 해요.",
+      "summary_3": "일반 제품과 달리 차에서는 안전이 최우선이라 문구를 멋지게 쓰는 건 고려 대상이 아니고, 화면을 직접 손으로 조작해야 하는 점도 콘텐츠 설계에 영향을 줘요. 본문은 일부만 공개돼 있어요.",
+      "url": "https://uxdesign.cc/shut-up-and-drive-fa07c4318051?source=rss----138adf9c44c---4",
+      "link": "https://uxdesign.cc/shut-up-and-drive-fa07c4318051?source=rss----138adf9c44c---4",
+      "source": "uxdesign.cc",
+      "select_reason": "차 안의 대화형 AI가 오히려 운전 안전을 해칠 수 있다는 UX 에세이로, 예비 디자인 글로 두었어요.",
+      "headline": "자동차 콘텐츠 디자이너가 차 안 대화형 AI에 제동을 걸었다",
+      "so_what": "운전자가 화면을 이해하는 데 주어진 시간은 약 2초예요. 말 잘하는 AI보다 주의를 덜 빼앗는 인터페이스가 먼저라는 점을 다시 생각하게 해요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
