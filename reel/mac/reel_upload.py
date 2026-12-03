@@ -115,6 +115,31 @@ end tell'''
     return _osa(script, 40)
 
 
+TOKEN_LEFT_JS = ("(function(){var x=localStorage.getItem('u_token')||'';var p=x.split('.');if(p.length!=3)return 'none';"
+                 "try{var s=p[1].replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';"
+                 "return String(Math.round(JSON.parse(atob(s)).exp-Date.now()/1000))}catch(e){return 'bad'}})()")
+
+
+def fresh_token(tab, need=600):
+    """아지트 u_token 은 30분짜리 JWT 이고 페이지를 쓸 때만 새로 받는다. 맥을 안 만지면 만료된 토큰이 남아
+    secure_upload 가 401 이 아니라 500 을 돌려준다(2026-12-02·03 휴가 중 73번 실패). 남은 시간이 need 초보다
+    적으면 탭을 새로고침해 새 토큰을 받는다. 남은 초를 돌려주고, 끝내 못 받으면 None."""
+    def left():
+        v = chrome_js(TOKEN_LEFT_JS, tab) or ""
+        return int(v) if v.lstrip("-").isdigit() else None
+    s = left()
+    if s is not None and s >= need:
+        return s
+    chrome_js("location.reload(); 'ok'", tab)
+    for _ in range(30):                                     # 최대 1분
+        time.sleep(2)
+        s = left()
+        if s is not None and s >= need:
+            log(f"아지트 토큰 새로 받음(남은 {s // 60}분)")
+            return s
+    return None
+
+
 def serve(path):
     """영상 파일 하나를 127.0.0.1 에서만 내보낸다(아지트 탭이 fetch 로 읽게). 포트를 돌려준다."""
     data = Path(path).read_bytes()
@@ -262,6 +287,8 @@ def main():
         notify_once("tab", "크롬에 사내망 아지트 탭이 없어서 영상을 못 올렸어요. 아지트를 열어 두세요."); return
     if tok != "yes":
         notify_once("login", "아지트 로그인이 풀려 있어요. 크롬에서 아지트에 다시 로그인해 주세요."); return
+    if fresh_token(find_tab()) is None:
+        notify_once("token", "아지트 탭을 새로고침해도 새 토큰을 못 받았어요. VPN 연결이나 아지트 로그인을 확인해 주세요."); return
     log(f"업로드 시작: {mp4} ({mp4.stat().st_size / 1048576:.1f}MB) → 그룹 {a.group}")
     vid = upload(mp4, a.group)
     rec = {"date": date, "group": a.group, "video_id": vid, "titles_hash": want, "run_id": run_id,
