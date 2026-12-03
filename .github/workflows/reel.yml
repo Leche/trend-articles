@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: write   # 폰 확인용 영상을 릴리스에 올린다(2026-12-01). 레포 파일은 건드리지 않는다.
+  contents: write   # 유튜브 업로드 기록(reel/ready/<날짜>-youtube.json)을 main 에 쓴다.
 
 jobs:
   build:
@@ -129,27 +129,6 @@ jobs:
           python3 reel/yt_upload.py --date "${{ steps.guard.outputs.date }}" --run-id "${{ github.run_id }}" \
             --mp4 "$RUNNER_TEMP/reel/out/reel.mp4" --meta "$RUNNER_TEMP/reel/out/meta.json"
 
-      - name: 폰 확인용 영상 링크
-        id: rel
-        if: success() && steps.guard.outputs.run == 'true'
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DATE: ${{ steps.guard.outputs.date }}
-        run: |
-          # 아티팩트는 로그인·zip 이라 폰에서 못 본다 → 날짜별 릴리스에 mp4 를 올려 카웍 알림에 바로 받는 링크를 붙인다(리체 요청 2026-12-01).
-          tag="reel-$DATE"; f="trenddream-reel-$DATE.mp4"
-          cp "$RUNNER_TEMP/reel/out/reel.mp4" "$RUNNER_TEMP/$f"
-          gh release view "$tag" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-              --title "요약 영상 $DATE" --notes "카웍 알림에서 폰으로 바로 보는 용도. 7일 지나면 자동으로 지운다."
-          gh release upload "$tag" "$RUNNER_TEMP/$f" -R "$GITHUB_REPOSITORY" --clobber
-          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$f" >> "$GITHUB_OUTPUT"
-          cutoff=$(date -u -d '7 days ago' +%F)
-          gh release list -R "$GITHUB_REPOSITORY" -L 50 --json tagName -q '.[].tagName' | grep '^reel-' | while read -r t; do
-            if [[ "${t#reel-}" < "$cutoff" ]]; then gh release delete "$t" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true; fi
-          done
-
       - name: 카웍 알림
         if: always() && steps.guard.outputs.run == 'true'
         env:
@@ -158,7 +137,6 @@ jobs:
           DATE: ${{ steps.guard.outputs.date }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           META: ${{ runner.temp }}/reel/out/meta.json
-          MP4_URL: ${{ steps.rel.outputs.url }}
           YT_URL: ${{ steps.yt.outputs.url }}
           YT_OUTCOME: ${{ steps.yt.outcome }}
         run: |
@@ -168,10 +146,8 @@ jobs:
           else
             MSG="⚠️ ${DATE} 요약 영상 생성 실패(${OK})"
           fi
-          [ -n "$MP4_URL" ] && MSG="$MSG
-          📱 $MP4_URL"
           if [ -n "$YT_URL" ]; then MSG="$MSG
-          ▶️ 유튜브(일부 공개) $YT_URL"
+          ▶️ $YT_URL"
           elif [ "$YT_OUTCOME" = "failure" ]; then MSG="$MSG
           ⚠️ 유튜브 업로드 실패 — 맥 업로더가 아지트에 직접 올려요. 원인은 실행 로그에서"
           fi
