@@ -18,6 +18,10 @@ on:
         description: '테스트 모드 — 개인 아지트로 POST (true/false). skip_wait=true 일 때만 사용.'
         required: false
         default: 'false'
+      reel_url:
+        description: '테스트 모드 전용 — 영상 자리에 넣을 외부 영상 주소(유튜브 임베드 확인용)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -336,6 +340,7 @@ jobs:
           AGIT_WEBHOOK_URL: ${{ secrets.AGIT_WEBHOOK_URL }}
           AGIT_TEST_WEBHOOK_URL: ${{ secrets.AGIT_TEST_WEBHOOK_URL }}
           REEL_VIDEO_ID: ${{ steps.reel.outputs.video_id }}
+          REEL_URL_INPUT: ${{ github.event.inputs.reel_url || '' }}
           TARGET_DATE: ${{ steps.params.outputs.target_date }}
           TEST_MODE: ${{ steps.params.outputs.test_mode }}
         run: |
@@ -414,7 +419,12 @@ jobs:
           # 요약 영상: 맥이 미리 올려 둔 영상 ID → 아지트가 본문 플레이어로 바꾼다(2026-11-27 실험 확인)
           # 영상이 있으면 인트로 인용 블록은 뺀다 — 영상이 그 역할을 한다(2026-11-27 리체). 영상이 없는 날만 인트로를 넣는다.
           reel_vid = os.environ.get('REEL_VIDEO_ID', '').strip()
-          if reel_vid.isdigit():
+          # 외부 영상 주소(유튜브): 아지트는 줄 맨 앞에서 시작하는 유튜브 주소를 플레이어로 바꾼다(웹 번들 정규식).
+          # 지금은 테스트 모드에서만 받는다(2026-12-03 봇 글 임베드 확인용).
+          reel_url = os.environ.get('REEL_URL_INPUT', '').strip() if test_mode else ''
+          if reel_url.startswith('https://'):
+              parts += ["", reel_url]
+          elif reel_vid.isdigit():
               parts += ["", f"{{VIDEO:{reel_vid}}}"]
               # 아지트 앱은 웹훅 글의 본문 영상을 못 그린다(빈 칸). 재생 링크 한 줄도 앱에서 안 열려서 뺐다.
               # 리체 결정(2026-11-27): 영상은 PC 웹에서만, 앱에서는 글만 읽는다.
