@@ -277,6 +277,12 @@ def main():
     key = f"{date}-{a.group}"
     if done.get(key, {}).get("titles_hash") == want and not a.force:
         return                                              # 이미 올림
+    try:                                                    # 깃헙이 유튜브에 올렸으면 맥은 쉰다(2026-12-03~, 맥은 예비)
+        yt = json.loads(gh("api", "-H", "Accept: application/vnd.github.raw", f"repos/{REPO}/contents/reel/ready/{date}-youtube.json"))
+        if yt.get("titles_hash") == want and not a.force:
+            return
+    except Exception:
+        pass
     found = find_video(date, want)
     if not found:
         kick_if_missing(date, now)

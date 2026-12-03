@@ -296,15 +296,18 @@ jobs:
           skip_wait = os.environ.get('SKIP_WAIT', '').lower() == 'true'
 
           def ready():
+              # 유튜브 기록(reel.yml 이 깃헙에서 올림, 2026-12-03~)을 먼저 보고, 없으면 맥이 아지트에 올린 기록을 본다.
               subprocess.run(['git', 'fetch', '-q', 'origin', 'main'])
-              r = subprocess.run(['git', 'show', f'origin/main:reel/ready/{date}-{group}.json'], capture_output=True, text=True)
-              if r.returncode:
-                  return None
-              d = json.loads(r.stdout)
-              if d.get('titles_hash') != want:
-                  print(f"[reel] 기록된 영상은 옛 다이제스트 기준({d.get('titles_hash')} ≠ {want})")
-                  return None
-              return d
+              for name in (f'{date}-youtube', f'{date}-{group}'):
+                  r = subprocess.run(['git', 'show', f'origin/main:reel/ready/{name}.json'], capture_output=True, text=True)
+                  if r.returncode:
+                      continue
+                  d = json.loads(r.stdout)
+                  if d.get('titles_hash') != want:
+                      print(f"[reel] {name} 은 옛 다이제스트 기준({d.get('titles_hash')} ≠ {want})")
+                      continue
+                  return d
+              return None
 
           def reel_state():
               req = urllib.request.Request(f"https://api.github.com/repos/{os.environ['REPO']}/actions/workflows/reel.yml/runs?per_page=15",
@@ -317,10 +320,12 @@ jobs:
                   return 'running'
               return 'success' if any(r['conclusion'] == 'success' for r in today) else 'failed'
 
-          vid, note = '', ''
+          vid, vurl, note = '', '', ''
           while True:
               d = ready()
               if d:
+                  if d.get('url'):
+                      vurl, note = d['url'], 'ok_youtube'; print(f"[reel] 유튜브 {vurl}"); break
                   vid, note = str(d['video_id']), 'ok'; print(f"[reel] 영상 ID {vid}"); break
               if skip_wait:
                   note = 'not_ready'; print("[reel] 즉시 게시 — 영상 없이"); break
@@ -330,7 +335,7 @@ jobs:
               if now() >= until:
                   note = 'timeout'; print(f"[reel] {os.environ.get('REEL_WAIT_UNTIL')} 까지 영상 없음 — 영상 없이 발행"); break
               print(f"[reel] {now():%H:%M} 대기 중(생성 상태 {st})"); time.sleep(60)
-          out("video_id", vid); out("note", note)
+          out("video_id", vid); out("video_url", vurl); out("note", note)
           PYEOF
 
       - name: Post digest to Agit
@@ -341,6 +346,7 @@ jobs:
           AGIT_TEST_WEBHOOK_URL: ${{ secrets.AGIT_TEST_WEBHOOK_URL }}
           REEL_VIDEO_ID: ${{ steps.reel.outputs.video_id }}
           REEL_URL_INPUT: ${{ github.event.inputs.reel_url || '' }}
+          REEL_VIDEO_URL: ${{ steps.reel.outputs.video_url }}
           TARGET_DATE: ${{ steps.params.outputs.target_date }}
           TEST_MODE: ${{ steps.params.outputs.test_mode }}
         run: |
@@ -419,9 +425,10 @@ jobs:
           # 요약 영상: 맥이 미리 올려 둔 영상 ID → 아지트가 본문 플레이어로 바꾼다(2026-11-27 실험 확인)
           # 영상이 있으면 인트로 인용 블록은 뺀다 — 영상이 그 역할을 한다(2026-11-27 리체). 영상이 없는 날만 인트로를 넣는다.
           reel_vid = os.environ.get('REEL_VIDEO_ID', '').strip()
-          # 외부 영상 주소(유튜브): 아지트는 줄 맨 앞에서 시작하는 유튜브 주소를 플레이어로 바꾼다(웹 번들 정규식).
-          # 지금은 테스트 모드에서만 받는다(2026-12-03 봇 글 임베드 확인용).
-          reel_url = os.environ.get('REEL_URL_INPUT', '').strip() if test_mode else ''
+          # 유튜브 주소: 아지트는 줄 맨 앞에서 시작하는 유튜브 주소를 본문 플레이어로 바꾼다(웹 번들 정규식).
+          # 웹훅 글에서도 PC 웹·아지트 앱 모두 재생된다(2026-12-03 확인) — 맥이 올린 {VIDEO:id} 는 앱에서 빈 칸이었다.
+          # reel_url 입력은 테스트 모드 전용(임베드 확인용).
+          reel_url = (os.environ.get('REEL_URL_INPUT', '').strip() if test_mode else '') or os.environ.get('REEL_VIDEO_URL', '').strip()
           if reel_url.startswith('https://'):
               parts += ["", reel_url]
           elif reel_vid.isdigit():

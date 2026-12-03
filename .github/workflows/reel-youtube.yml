@@ -1,0 +1,50 @@
+name: 요약 영상 유튜브 업로드(수동)
+
+# reel.yml 의 유튜브 업로드가 실패한 날 그 영상만 다시 올린다(2026-12-03).
+# 그날 성공한 reel.yml 실행의 아티팩트(reel-<날짜>, 3일 보관)를 받아 reel/yt_upload.py 로 올리고 reel/ready/<날짜>-youtube.json 에 기록한다.
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: '올릴 날짜 YYYY-MM-DD (비우면 오늘 KST)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 영상 받기
+        id: get
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_DATE: ${{ github.event.inputs.date || '' }}
+        run: |
+          DATE="${INPUT_DATE:-$(TZ=Asia/Seoul date +%F)}"
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          for id in $(gh run list -R "$GITHUB_REPOSITORY" -w reel.yml -s success -L 20 --json databaseId -q '.[].databaseId'); do
+            if gh run download "$id" -R "$GITHUB_REPOSITORY" -n "reel-$DATE" -D "$RUNNER_TEMP/reel" 2>/dev/null; then
+              echo "run_id=$id" >> "$GITHUB_OUTPUT"; echo "[get] 실행 $id 의 reel-$DATE"; break
+            fi
+          done
+          M=$(find "$RUNNER_TEMP/reel" -name meta.json | head -1)
+          [ -n "$M" ] || { echo "::error::$DATE 영상 아티팩트를 못 찾음(3일 지났거나 생성 실패)"; exit 1; }
+          echo "dir=$(dirname "$M")" >> "$GITHUB_OUTPUT"
+
+      - name: 유튜브 업로드
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 reel/yt_upload.py --date "${{ steps.get.outputs.date }}" --run-id "${{ steps.get.outputs.run_id }}" \
+            --mp4 "${{ steps.get.outputs.dir }}/reel.mp4" --meta "${{ steps.get.outputs.dir }}/meta.json"

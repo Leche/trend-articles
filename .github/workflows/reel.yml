@@ -3,7 +3,8 @@ name: 요약 영상 생성
 # 트렌드림 아침 브리핑 영상(reel/build.py). 평일 07:00 KST 에 cron-job.org('트렌드림 요약 영상' 잡)가 깨워 그날 다이제스트로 만들고,
 # 7시 이후 다이제스트가 바뀌면(기사 교체·인트로 다시 쓰기 커밋) 진행 중인 생성을 취소하고 최신본으로 다시 만든다.
 # 결과 mp4 는 액션 아티팩트(reel-YYYY-MM-DD)로 보관한다 — 공개 주소 없음, 레포에 안 쌓임.
-# 아지트 업로드는 맥(사내망·크롬 로그인)이 아티팩트를 받아 한다(3단계).
+# 아지트에는 유튜브 '일부 공개' 주소로 붙인다(2026-12-03, reel/yt_upload.py). 실패하면 예전처럼 맥(사내망·크롬 로그인)이
+# 아티팩트를 받아 아지트에 직접 올린다(reel/mac/reel_upload.py). 유튜브 업로드만 다시 하려면 reel-youtube.yml.
 
 on:
   # 깃헙 자체 schedule 은 이 레포에서 자주 빠져서 쓰지 않는다(2026-11-29). 07:00 cron-job.org → 빠지면 08:10 맥 업로더·08:50 아침 브리핑이 대신 띄운다.
@@ -102,6 +103,19 @@ jobs:
           retention-days: 3
           if-no-files-found: error
 
+      - name: 유튜브 업로드
+        id: yt
+        if: success() && steps.guard.outputs.run == 'true'
+        continue-on-error: true   # 실패해도 맥 업로더가 아지트에 직접 올리는 길이 남아 있다
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 reel/yt_upload.py --date "${{ steps.guard.outputs.date }}" --run-id "${{ github.run_id }}" \
+            --mp4 "$RUNNER_TEMP/reel/out/reel.mp4" --meta "$RUNNER_TEMP/reel/out/meta.json"
+
       - name: 폰 확인용 영상 링크
         id: rel
         if: success() && steps.guard.outputs.run == 'true'
@@ -132,6 +146,8 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           META: ${{ runner.temp }}/reel/out/meta.json
           MP4_URL: ${{ steps.rel.outputs.url }}
+          YT_URL: ${{ steps.yt.outputs.url }}
+          YT_OUTCOME: ${{ steps.yt.outcome }}
         run: |
           [ -z "$KAKAOWORK_WEBHOOK_URL" ] && exit 0
           if [ "$OK" = "success" ] && [ -f "$META" ]; then
@@ -141,5 +157,10 @@ jobs:
           fi
           [ -n "$MP4_URL" ] && MSG="$MSG
           📱 $MP4_URL"
+          if [ -n "$YT_URL" ]; then MSG="$MSG
+          ▶️ 유튜브(일부 공개) $YT_URL"
+          elif [ "$YT_OUTCOME" = "failure" ]; then MSG="$MSG
+          ⚠️ 유튜브 업로드 실패 — 맥 업로더가 아지트에 직접 올려요. 원인은 실행 로그에서"
+          fi
           jq -n --arg t "$MSG
           👉 $RUN_URL" '{text: $t}' | curl -sS -X POST "$KAKAOWORK_WEBHOOK_URL" -H 'Content-Type: application/json' -d @- || true
