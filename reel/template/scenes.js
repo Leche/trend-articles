@@ -42,7 +42,7 @@ REEL.scene({
     const c = this.cv = h('canvas', '', el); c.width = W; c.height = H;
     css(c, { position: 'absolute', left: 0, top: 0, width: W + 'px', height: H + 'px' });
     this.g = c.getContext('2d'); this.g.imageSmoothingQuality = 'high';
-    const s = this.small = document.createElement('canvas'); s.width = 192; s.height = 108; this.sg = s.getContext('2d');
+    const s = this.tmp = document.createElement('canvas'); s.width = W; s.height = H; this.tg = s.getContext('2d');   // 카드 뒤 블러용 사본
     this.grain = [0, 1, 2, 3].map(k => { const c2 = document.createElement('canvas'); c2.width = 640; c2.height = 360; const x = c2.getContext('2d'), d = x.createImageData(640, 360);
       for (let i = 0; i < 640 * 360; i++) { const v = 128 + (REEL.rand(i, 17 + k) - 0.5) * 120; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; }
       x.putImageData(d, 0, 0); return c2; });
@@ -71,12 +71,15 @@ REEL.scene({
     // 기사 이미지 카드가 떠 있는 동안 배경은 흐리고 어둡게
     const ev = seg.ev ? prog(t, seg.ev[0], 0.45, ease.inOutCubic) * (1 - prog(t, seg.ev[1] - 0.35, 0.4, ease.inOutCubic)) : 0;
     const key = seg.K ? kf(t, [[seg.K - 0.15, 0], [seg.K + 0.25, 1, ease.outCubic], [Math.min(seg.K + 3.1, seg.end - 0.5), 1], [Math.min(seg.K + 3.5, seg.end - 0.15), 0, ease.inCubic]]) : 0;
-    const intro = t < SEGS[0].hook - HALF ? 0.22 : t < SEGS[1].start - HALF ? 0.4 : 0, out = t > SEGS[SEGS.length - 1].start + 3.2 ? prog(t, SEGS[SEGS.length - 1].start + 3.2, 1.0) * 0.4 : 0;
+    const intro = t < SEGS[0].hook - HALF ? 0.22 : t < SEGS[1].start - HALF ? 0.4 : 0, out = t > SEGS[SEGS.length - 1].start ? prog(t, SEGS[SEGS.length - 1].start + 0.1, 0.8) * 0.42 : 0;   // 마무리 대사 글자가 뜨는 순간부터 어둡게(12/3)
     g.globalAlpha = 1;
     g.drawImage(im, (W - dw) / 2 + dx, (H - dh) / 2, dw, dh);
+    // 카드 뒤 배경: 가우시안 블러(최대 18px, 리체)를 카드가 뜨는 만큼 깊게(2026-12-03 — 예전엔 192×108로 줄였다 키워 깍두기·이중상으로 보였다).
+    // 가장자리가 블러로 비쳐 어두워지지 않게 블러 반경만큼 살짝 키워 그린다.
     if (ev > 0.001) {
-      this.sg.drawImage(this.cv, 0, 0, 192, 108);
-      g.globalAlpha = ev; g.drawImage(this.small, 0, 0, W, H); g.globalAlpha = 1;
+      this.tg.drawImage(this.cv, 0, 0);
+      const r = ev * 18, m = r * 2.2;
+      g.filter = `blur(${r.toFixed(2)}px)`; g.drawImage(this.tmp, -m, -m * H / W, W + 2 * m, H + 2 * m * H / W); g.filter = 'none';
     }
     const dim = Math.max(ev * 0.38, key * 0.34, intro, out);
     if (dim > 0) { g.fillStyle = `rgba(0,0,0,${dim})`; g.fillRect(0, 0, W, H); }
@@ -135,11 +138,11 @@ REEL.scene({
   setup(el) {
     this.brand = h('div', 'a', el, `트렌드림<span style="font-weight:500;font-size:25px;opacity:.78;margin-left:14px;letter-spacing:.04em">${META.shortLabel}</span>`);
     css(this.brand, { left: '72px', top: '52px', fontSize: '34px', fontWeight: 800, letterSpacing: '-0.03em', color: '#fff', textShadow: SH });
-    this.count = h('div', 'a', el, ''); css(this.count, { right: '72px', top: '56px', fontFamily: 'var(--mono)', fontSize: '30px', fontWeight: 500, color: 'rgba(255,255,255,.8)', textShadow: SH });
+    this.count = h('div', 'a', el, ''); css(this.count, { right: '72px', top: '56px', fontFamily: 'var(--mono)', fontVariantNumeric: 'tabular-nums', fontSize: '30px', fontWeight: 600, color: 'rgba(255,255,255,.8)', textShadow: SH });
     this.L = ARTS.map(s => {
       const box = h('div', 'a', el); css(box, { left: '120px', top: '730px' });
       const meta = h('div', '', box, `<span style="display:inline-block;width:34px;height:3px;background:var(--accent);vertical-align:middle;margin-right:16px;transform-origin:0 50%" class="bar"></span>${String(s.num).padStart(2, '0')} &nbsp;·&nbsp; ${s.src}`);
-      css(meta, { fontFamily: 'var(--mono)', fontSize: '28px', fontWeight: 500, color: 'rgba(255,255,255,.9)', textShadow: SH, marginBottom: '14px', whiteSpace: 'nowrap' });
+      css(meta, { fontFamily: 'var(--mono)', fontVariantNumeric: 'tabular-nums', fontSize: '28px', fontWeight: 600, color: 'rgba(255,255,255,.9)', textShadow: SH, marginBottom: '14px', whiteSpace: 'nowrap' });
       const hd = h('div', '', box, s.head); css(hd, { fontSize: '66px', fontWeight: 760, letterSpacing: '-0.035em', lineHeight: '1.15', color: '#fff', textShadow: SH, whiteSpace: 'nowrap' });
       const ws = split(hd, 'word', { mask: true });
       let key = null, kc = null, cap = null;
@@ -210,7 +213,7 @@ REEL.scene({
   setup(el) {
     this.t = h('div', 'center', el, '이것도 함께 실렸어요'); css(this.t, { top: '446px', fontSize: '104px', fontWeight: 760, letterSpacing: '-0.04em', color: '#fff', textShadow: SH });
     this.c = split(this.t, 'word', { mask: true });
-    this.s = h('div', 'center', el, '06 — 08'); css(this.s, { top: '590px', fontFamily: 'var(--mono)', fontSize: '28px', color: 'rgba(255,255,255,.8)', textShadow: SH });
+    this.s = h('div', 'center', el, '06 — 08'); css(this.s, { top: '590px', fontFamily: 'var(--mono)', fontVariantNumeric: 'tabular-nums', fontSize: '28px', fontWeight: 600, color: 'rgba(255,255,255,.8)', textShadow: SH });
   },
   render(lt, ctx) {
     const t = ctx.t, out = prog(t, BR.end - 0.45, 0.35, ease.exit);
@@ -219,31 +222,57 @@ REEL.scene({
   },
 });
 
-/* ── 장면 5: 엔드카드 ── */
+
+/* ── 장면 5: 마무리 인사 — 나레이션을 글자로(2026-12-03 리체: '이것도 함께 실렸어요'처럼) ──
+ * 첫 문장은 크게, 단어마다 읽히는 순간에 올라온다. 둘째 문장은 작게 받쳐 준다. 엔드카드(보케 컷) 직전에 빠진다. */
 const OU = SEGS[SEGS.length - 1];
 const BOKEH = SHOTS.filter(x => x.seg === 'outro')[1].a;
 REEL.scene({
+  id: 'bye', start: OU.start, end: BOKEH + 0.1,
+  setup(el) {
+    const v = REEL.TL.vo.find(x => x.id === 'outro'), ws = v ? v.words : [];
+    const at = (w, d) => { const x = ws.find(y => y[0].replace(/[.,]/g, '') === w); return x ? x[1] : d; };
+    this.t = h('div', 'center', el, '오늘 브리핑은 여기까지예요'); css(this.t, { top: '430px', fontSize: '104px', fontWeight: 760, letterSpacing: '-0.04em', color: '#fff', textShadow: SH });
+    this.w = split(this.t, 'word', { mask: true });
+    this.wt = ['오늘', '브리핑은', '여기까지예요'].map((w, i) => at(w, OU.start + 0.5 + i * 0.5));
+    this.s = h('div', 'center', el, '기사 전체는 아지트 본문에서 읽어 보세요'); css(this.s, { top: '582px', fontSize: '40px', fontWeight: 600, letterSpacing: '-0.02em', color: 'rgba(255,255,255,.86)', textShadow: SH });
+    this.st = at('기사', OU.start + 2.5);
+  },
+  render(lt, ctx) {
+    const t = ctx.t, out = prog(t, BOKEH - 0.5, 0.4, ease.exit);
+    this.w.forEach((c, i) => { const p = prog(t, this.wt[i] - 0.15, 0.55, ease.snap);
+      css(c, { transform: `translateY(${((1 - p) * 110 - out * 110).toFixed(1)}%)`, opacity: p > 0 && out < 0.999 ? 1 : 0 }); });
+    const q = prog(t, this.st - 0.15, 0.45, ease.snap) * (1 - out);
+    css(this.s, { opacity: q.toFixed(3), transform: `translateY(${((1 - q) * 14).toFixed(1)}px)` });
+  },
+});
+
+/* ── 장면 6: 엔드카드 ── 목차 그리드(2026-12-03 샷건 3안 중 리체가 B를 고름, 출처 사이트는 빼고 번호 + 제목만)
+ * 위: 브랜드·날짜(왼쪽), '본문에서' 안내(오른쪽). 가운데: 8개 기사를 2열 유리 카드로. */
+const pad2 = n => String(n).padStart(2, '0');
+REEL.scene({
   id: 'end', start: BOKEH, end: DUR,
   setup(el) {
-    this.list = h('div', 'a', el); css(this.list, { left: '150px', top: '250px' });
-    this.rows = ARTS.map(s => {
-      const r = h('div', '', this.list, `<span style="font-family:var(--mono);font-size:24px;opacity:.65;margin-right:26px">${String(s.num).padStart(2, '0')}</span>${s.head}`);
-      css(r, { fontSize: '36px', fontWeight: 620, letterSpacing: '-0.02em', lineHeight: '1.0', margin: '0 0 30px', color: '#fff', textShadow: SH, whiteSpace: 'nowrap' });
-      return r;
+    this.hd = h('div', 'a', el, `트렌드림<span class="tnum" style="font-weight:600;font-size:30px;opacity:.72;margin-left:20px;letter-spacing:0">${META.dateLabel}</span>`);
+    css(this.hd, { left: '150px', top: '200px', fontSize: '64px', fontWeight: 800, letterSpacing: '-0.04em', color: '#fff', textShadow: SH, whiteSpace: 'nowrap' });
+    this.cta = h('div', 'a', el, `기사 전체는 아지트 본문에서 <span style="color:var(--accent)">→</span>`);
+    css(this.cta, { right: '150px', top: '222px', fontSize: '30px', fontWeight: 650, letterSpacing: '-0.02em', color: '#fff', textShadow: SH });
+    this.grid = h('div', 'a', el); css(this.grid, { left: '150px', top: '336px', width: '1620px', display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: '28px', rowGap: '24px', gridAutoFlow: 'column', gridTemplateRows: 'repeat(4, 112px)' });
+    this.cards = ARTS.map(s => {
+      const c = h('div', '', this.grid, `<div class="tnum" style="font-size:44px;font-weight:800;color:var(--accent);width:84px;flex:none;letter-spacing:-0.02em">${pad2(s.num)}</div>
+        <div style="min-width:0;font-size:38px;font-weight:680;letter-spacing:-0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.head}</div>`);
+      css(c, { display: 'flex', alignItems: 'center', padding: '0 38px', borderRadius: '20px', background: 'rgba(16,16,20,.42)', border: '1px solid rgba(255,255,255,.14)',
+        backdropFilter: 'blur(22px)', color: '#fff' });
+      return c;
     });
-    this.brand = h('div', 'a', el); css(this.brand, { left: '1290px', top: '360px' });
-    this.bt = h('div', '', this.brand, '트렌드림'); css(this.bt, { fontSize: '112px', fontWeight: 800, letterSpacing: '-0.045em', lineHeight: '1', color: '#fff', textShadow: SH });
-    this.bc = split(this.bt, 'char', { mask: true });
-    this.bl = h('div', '', this.brand); css(this.bl, { margin: '34px 0 30px', width: '84px', height: '4px', background: 'var(--accent)', transformOrigin: '0 50%' });
-    this.bx = h('div', '', this.brand, '기사 전체는<br>아지트 본문에서'); css(this.bx, { fontSize: '44px', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: '1.35', color: '#fff', textShadow: SH });
-    this.cr = h('div', 'a', el, '영상 Pixabay &nbsp;·&nbsp; 일부 이미지 AI 생성'); css(this.cr, { right: '72px', bottom: '54px', fontSize: '20px', color: 'rgba(255,255,255,.55)' });
+    this.cr = h('div', 'a', el, '영상 Pixabay &nbsp;·&nbsp; 일부 이미지 AI 생성'); css(this.cr, { right: '150px', bottom: '64px', fontSize: '20px', color: 'rgba(255,255,255,.5)' });
   },
   render(lt, ctx) {
     const t = ctx.t, t0 = BOKEH + 0.25;
-    this.rows.forEach((r, i) => { const p = prog(t, t0 + i * 0.09, 0.5, ease.snap); css(r, { opacity: p.toFixed(3), transform: `translateX(${((1 - p) * -24).toFixed(1)}px)` }); });
-    rise(this.bc, t, t0 + 0.9, 0.07, 0.6);
-    this.bl.style.transform = `scaleX(${prog(t, t0 + 1.3, 0.6, ease.swift).toFixed(3)})`;
-    const x = prog(t, t0 + 1.5, 0.5, ease.snap); css(this.bx, { opacity: x.toFixed(3), transform: `translateY(${((1 - x) * 14).toFixed(1)}px)` });
-    this.cr.style.opacity = prog(t, t0 + 1.8, 0.6).toFixed(3);
+    const a = prog(t, t0, 0.5, ease.snap);
+    css(this.hd, { opacity: a.toFixed(3), transform: `translateY(${((1 - a) * 14).toFixed(1)}px)` });
+    this.cards.forEach((c, i) => { const p = prog(t, t0 + 0.25 + i * 0.07, 0.55, ease.snap); css(c, { opacity: p.toFixed(3), transform: `translateY(${((1 - p) * 26).toFixed(1)}px)` }); });
+    this.cta.style.opacity = prog(t, t0 + 1.0, 0.5).toFixed(3);
+    this.cr.style.opacity = prog(t, t0 + 1.3, 0.6).toFixed(3);
   },
 });

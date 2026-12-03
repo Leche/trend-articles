@@ -285,7 +285,7 @@
 
   function hud(opts = {}) {
     const color = opts.color || 'rgba(243,239,230,0.72)';
-    const font = opts.font || '"JetBrains Mono", "Pretendard", monospace';
+    const font = opts.font || '"Pretendard", sans-serif';
     const chapters = opts.chapters || [];
     const from = opts.from ?? 0.4, to = opts.to ?? R.duration;
     let root, tl, tr, bl, br, bar, corners = [];

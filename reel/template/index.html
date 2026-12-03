@@ -15,9 +15,10 @@
     --accent: #F5C46B;
     --accent2: #444444;
     --display: "Pretendard", sans-serif;          /* 한글 헤드라인 900 */
-    --serif: "Noto Serif KR", "Pretendard", serif; /* 이름·인용 */
-    --num: "Anton", "Pretendard", sans-serif;      /* 거대 숫자 */
-    --mono: "JetBrains Mono", "Pretendard", monospace; /* 라벨·HUD (한글 폴백 필수) */
+    /* 영상의 모든 글자는 Pretendard 하나로(2026-12-03 리체). 숫자 라벨은 .tnum(고정폭 숫자)으로 줄을 맞춘다 */
+    --serif: "Pretendard", sans-serif;
+    --num: "Pretendard", sans-serif;
+    --mono: "Pretendard", sans-serif;
   }
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   #wrap { transform-origin: 0 0; }
@@ -31,6 +32,7 @@
   .center { position: absolute; left: 0; right: 0; text-align: center; }
   .display { font-family: var(--display); font-weight: 900; letter-spacing: -0.045em; line-height: 1.05; }
   /* .label 은 _example_scenes.js 가 쓰는 예시 클래스다. 구간 라벨의 모양은 아트 디렉션으로 정한다 */
+  .tnum { font-variant-numeric: tabular-nums; }
   .label { font-family: var(--mono); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; font-size: 18px; color: var(--dim); }
   /* 미리보기 플레이어 */
   .player { position: fixed; left: 0; right: 0; bottom: 0; height: 44px; display: flex; gap: 12px; align-items: center;
