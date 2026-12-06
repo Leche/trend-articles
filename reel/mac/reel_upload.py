@@ -14,6 +14,9 @@ secure_upload 로 올리고(발행은 하지 않는다) 받은 영상 ID 를 레
 import argparse, base64, datetime, hashlib, http.server, json, os, re, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from digest_hash import digest_hash  # noqa: E402
+
 REPO = "Leche/trend-articles"
 GROUP_REAL = "300044281"                   # 트렌드림 그룹(본 웹훅이 발행하는 곳)
 STATE = Path.home() / "Library/Application Support/trenddream-reel"
@@ -197,10 +200,10 @@ def upload(mp4, group):
 
 # ─── 영상·다이제스트 ─────────────────────────────────────────
 def titles_hash(date):
+    """다이제스트 전체+썸네일 지문(reel/digest_hash.py, 2026-12-06). 썸네일은 contents API 의 blob sha 로."""
     html = gh("api", "-H", "Accept: application/vnd.github.raw", f"repos/{REPO}/contents/{date}/index.html")
-    m = re.search(r'<script id="agit-digest-data" type="application/json">(.*?)</script>', html, re.S)
-    dg = json.loads(m.group(1))
-    return hashlib.sha1(json.dumps([x.get("title") for x in dg["articles"]], ensure_ascii=False).encode()).hexdigest()[:12]
+    shas = {f["name"]: f["sha"] for f in json.loads(gh("api", f"repos/{REPO}/contents/{date}"))}
+    return digest_hash(html, shas.get)
 
 
 def find_video(date, want_hash):

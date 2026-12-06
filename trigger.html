@@ -1170,6 +1170,8 @@ body.pwd-modal-open .tab-bar {
     <button class="btn-cancel" id="scheduleCancelBtn" onclick="cancelScheduledPublish()" style="display:none;">예약 취소</button>
     <!-- 다음 영업일로 미루기: 큐레이션 폴더 재배치 액션 — 예약 유무와 무관하게 항상 노출 -->
     <button class="btn btn-secondary" id="postponeBtn" onclick="postponeToNextBusinessDay()" style="margin-top:12px;">다음 영업일로 미루기</button>
+    <!-- 검수 끝나고 요약 영상을 미리 만들기 (2026-12-06). 안 눌러도 발행일 07:00 에 자동으로 만들어진다. -->
+    <button class="btn btn-secondary" id="reelBtn" onclick="makeReelNow()" style="margin-top:12px;">요약 영상 지금 만들기</button>
     <div class="status" id="scheduleStatus"></div>
   </div>
 
@@ -1635,6 +1637,7 @@ const WORKFLOW_LABEL = {
   'command.yml':   'AI 프롬프트',
   'notify.yml':    '알림 전송',
   'repurpose.yml': '다음 영업일로 미루기',
+  'reel.yml':      '요약 영상 생성',
 };
 function getWorkflowLabel(run) {
   const file = (run.path || '').split('/').pop();
@@ -3457,6 +3460,40 @@ async function postponeToNextBusinessDay() {
     if (res.status === 204) {
       showStatus('scheduleStatus', 'success', '재배치 시작! 1~2분 후 카카오워크로 결과가 와요.');
       setTimeout(loadDashboard, 5000);
+      setTimeout(loadActivityLog, 3000);
+    } else {
+      const data = await res.json().catch(() => ({}));
+      showStatus('scheduleStatus', 'error', '오류: ' + (data.message || res.statusText));
+    }
+  } catch(e) {
+    showStatus('scheduleStatus', 'error', '네트워크 오류: ' + e.message);
+  }
+}
+
+// 검수 끝난 다이제스트로 요약 영상을 바로 만든다(reel.yml, 2026-12-06). 원래는 발행일 07:00 에 자동 생성 —
+// 밤에 미리 만들어 두면 같은 다이제스트인 한 07:00 실행은 건너뛰고, 그 뒤에 인트로·so-what·썸네일까지
+// 하나라도 손보면 지문(reel/digest_hash.py)이 달라져 07:00(또는 7~11시 수정 커밋)에 다시 만든다.
+async function makeReelNow() {
+  if (!checkSettings()) return;
+  const date = checkActiveCurationDate('scheduleStatus');
+  if (!date) return;
+  if (!confirm(`${date} 다이제스트로 요약 영상을 지금 만들까요?\n\n20분쯤 걸리고, 다 되면 유튜브(일부 공개)에 올라가요.\n이후에 기사를 손보면 아침에 최신본으로 다시 만들어져요.`)) return;
+  showStatus('scheduleStatus', 'loading', '요약 영상 생성 요청 중...');
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${settings.owner}/${settings.repo}/actions/workflows/reel.yml/dispatches`,
+      {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${settings.token}`,
+          'Accept': 'application/vnd.github.v3+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ref: 'main', inputs: { date } }),
+      }
+    );
+    if (res.status === 204) {
+      showStatus('scheduleStatus', 'success', `${date} 요약 영상 만들기 시작! 20분쯤 걸려요. 진행은 최근 활동이나 GitHub Actions에서 볼 수 있어요.`);
       setTimeout(loadActivityLog, 3000);
     } else {
       const data = await res.json().catch(() => ({}));

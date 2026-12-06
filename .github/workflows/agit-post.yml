@@ -279,7 +279,7 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           python3 << 'PYEOF'
-          import os, re, json, hashlib, subprocess, time, datetime, urllib.request
+          import os, re, sys, json, hashlib, subprocess, time, datetime, urllib.request
           kst = datetime.timezone(datetime.timedelta(hours=9))
           now = lambda: datetime.datetime.now(kst)
           test = os.environ.get('TEST_MODE', '').lower() == 'true'
@@ -290,7 +290,9 @@ jobs:
           group = '300073740' if test else '300044281'
           html = open(f'{date}/index.html', encoding='utf-8').read()
           dg = json.loads(re.search(r'<script id="agit-digest-data" type="application/json">(.*?)</script>', html, re.S).group(1))
-          want = hashlib.sha1(json.dumps([a.get('title') for a in dg['articles']], ensure_ascii=False).encode()).hexdigest()[:12]
+          sys.path.insert(0, 'reel')
+          from digest_hash import local_hash  # 다이제스트 전체+썸네일 지문 (2026-12-06)
+          want = local_hash(date)
           hh, mm = map(int, os.environ.get('REEL_WAIT_UNTIL', '11:00').split(':'))
           until = now().replace(hour=hh, minute=mm, second=0, microsecond=0)
           skip_wait = os.environ.get('SKIP_WAIT', '').lower() == 'true'

@@ -23,6 +23,7 @@ V = ROOT / "vendor/showreel/scripts"
 sys.path.insert(0, str(V))
 sys.path.insert(0, str(REPO / "scripts"))
 import eleven  # noqa: E402
+from digest_hash import local_hash  # noqa: E402
 
 VOICE = "Ldr6pbPAWs2LIP4OPHYn"            # Hani (리체 선택)
 TTS_MODEL = "eleven_v3"
@@ -470,7 +471,7 @@ def main():
     dur = float(sh(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)]))
     meta = {"date": a.date, "file": str(mp4), "duration": round(dur, 2), "size": mp4.stat().st_size,
             "built_at": datetime.datetime.now().isoformat(timespec="seconds"), "elapsed_sec": int((datetime.datetime.now() - t0).total_seconds()),
-            "articles": [x["num"] for x in sc["articles"]], "titles_hash": __import__("hashlib").sha1(json.dumps([x.get("title") for x in dg["articles"]], ensure_ascii=False).encode()).hexdigest()[:12]}
+            "articles": [x["num"] for x in sc["articles"]], "titles_hash": local_hash(a.date, str(REPO))}  # 다이제스트 전체+썸네일 지문(reel/digest_hash.py)
     (work / "out/meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     print(f"✅ {mp4} ({dur:.1f}초, {mp4.stat().st_size / 1048576:.1f}MB, {meta['elapsed_sec']}초 걸림)")
 
