@@ -698,12 +698,40 @@ def _fit_thumb(img, ratio):
     return canvas
 
 
+def _looks_like_video(data, content_type):
+    """Content-Type 이 video/* 이거나 바이트가 MP4/MOV(ftyp)·WebM(EBML) 시그니처면 영상."""
+    if (content_type or "").lower().startswith("video/"):
+        return True
+    return data[4:8] == b"ftyp" or data[:4] == b"\x1a\x45\xdf\xa3"
+
+
+def _video_first_frame(data):
+    """ffmpeg 로 영상의 1초 지점(짧으면 첫 프레임) 장면을 PNG 바이트로. ffmpeg 가 없거나 실패하면 None."""
+    import shutil, subprocess, tempfile
+    if not shutil.which("ffmpeg"):
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        src, out = os.path.join(d, "in"), os.path.join(d, "out.png")
+        with open(src, "wb") as f:
+            f.write(data)
+        for ss in ("1", "0"):
+            try:
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", ss, "-i", src,
+                                "-frames:v", "1", out], check=True, timeout=60)
+                if os.path.exists(out) and os.path.getsize(out) > 0:
+                    with open(out, "rb") as f:
+                        return f.read()
+            except Exception:
+                continue
+    return None
+
+
 def _normalize_image(img_data, content_type):
     """다운받은 이미지를 썸네일 규격으로 정규화 — WebP, 폭 ≤ THUMB_MAX_WIDTH.
     16:10(THUMB_RATIO) 으로 센터 크롭 — 페이지 카드(object-fit: cover)와 아지트 글이 같은 프레임을 갖게.
     GIF는 첫 프레임만 쓴다(수십 MB GIF가 히스토리에 박힌 2026-05-20 사고 방지). SVG는 그대로.
     Pillow가 못 열면 원본 바이트를 돌려주되 경고를 남긴다(조용히 삼키지 않음).
-    반환: (bytes, ext) — ext 는 data URL 의 image/<ext>."""
+    반환: (bytes, ext) — ext 는 data URL 의 image/<ext>. 영상인데 장면을 못 뽑으면 (None, None)."""
     if "svg" in content_type:
         return img_data, "svg+xml"
     try:
@@ -721,6 +749,16 @@ def _normalize_image(img_data, content_type):
         img.save(buf, format="WEBP", quality=82, method=4)
         return buf.getvalue(), "webp"
     except Exception as e:
+        # og:image 가 MP4 같은 영상인 경우(메타 뉴스룸 등) — 원본을 그대로 두면 수십 MB 영상이
+        # image/jpeg 로 박힌다(2026-12-06 예비 기사에서 36MB). 첫 장면을 뽑아 이미지로 다시 정규화하고,
+        # 못 뽑으면 None 을 돌려 다음 후보(피드 이미지 등)로 넘어가게 한다.
+        if _looks_like_video(img_data, content_type):
+            frame = _video_first_frame(img_data)
+            if frame:
+                print("   🎞️  영상 og:image → 첫 장면을 썸네일로")
+                return _normalize_image(frame, "image/png")
+            print("  ⚠️  영상 og:image 인데 장면을 못 뽑음 — 다음 후보로")
+            return None, None
         print(f"  ⚠️  이미지 정규화 실패, 원본 유지: {e}")
         if "png" in content_type:
             ext = "png"
@@ -745,6 +783,8 @@ def download_image_as_base64(img_url, referer=None):
         r.raise_for_status()
         content_type = r.headers.get("Content-Type", "image/jpeg")
         img_data, ext = _normalize_image(r.content, content_type)
+        if img_data is None:  # 영상인데 장면을 못 뽑음 → 호출부가 다음 후보로 폴백
+            return None
         b64 = base64.b64encode(img_data).decode("utf-8")
         return f"data:image/{ext};base64,{b64}"
     except Exception as e:

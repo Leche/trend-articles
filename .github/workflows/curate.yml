@@ -143,6 +143,12 @@ jobs:
         if: github.event.inputs.refresh_intro != 'true' && github.event.inputs.refresh_so_what != 'true'
         run: playwright install chromium --with-deps
 
+      # og:image 가 MP4 인 기사(메타 뉴스룸 등)에서 첫 장면을 뽑아 썸네일로 쓰려고(2026-12-06).
+      # 없으면 curate.py 가 피드 이미지로 폴백할 뿐 실패하진 않는다. apt 목록은 바로 위 --with-deps 가 갱신해 둠.
+      - name: Install ffmpeg
+        if: github.event.inputs.refresh_intro != 'true' && github.event.inputs.refresh_so_what != 'true'
+        run: command -v ffmpeg || sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+
       # 모델 호출 경로 결정. cli 면 러너에 Claude Code 를 깔고 리체 팀플랜 토큰(CLAUDE_CODE_OAUTH_TOKEN,
       # `claude setup-token`)으로 `claude -p` 를 돈다 — API 과금 없음 (2026-10-13). 기본은 레포 변수 LLM_BACKEND.
       - name: Resolve LLM backend
