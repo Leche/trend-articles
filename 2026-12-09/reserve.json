@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "reserves": [
+    {
+      "title_ko": "챗GPT 대화 옆에서 팀원과 같은 피그마 캔버스를 편집",
+      "one_line": "챗GPT 안에서 피그마 실시간 편집.",
+      "summary_1": "피그마가 12월 3일 챗GPT에서 팀원과 같은 디자인 파일을 실시간 편집하는 기능을 공개했어요. 플러그인을 설치하고 파일 링크를 붙여 넣으면 캔버스가 열려요.",
+      "summary_2": "데스크톱 앱에서는 대화와 캔버스를 나란히 놓을 수 있어요. 요소를 직접 선택해 수정 대상을 지정하면 위치나 문구를 길게 설명하지 않아도 돼요.",
+      "summary_3": "캔버스에서 직접 고치거나 챗GPT에 프레임·컴포넌트 수정을 요청할 수 있고, 변형·변수·오토 레이아웃도 다뤄요. 권한 변경과 코드 편집은 피그마에서 열어야 해요.",
+      "url": "https://designcompass.org/2026/12/08/figma-live-canvas-chatgpt/",
+      "link": "https://designcompass.org/2026/12/08/figma-live-canvas-chatgpt/",
+      "source": "designcompass.org",
+      "select_reason": "ChatGPT 대화 옆에서 팀원과 같은 피그마 캔버스를 실시간으로 편집하게 된, 디자인 도구와 AI가 결합한 구체적인 기능 출시입니다.",
+      "headline": "피그마가 챗GPT 안에서 디자인 파일 실시간 편집을 열었다",
+      "so_what": "요소를 직접 짚고 대화로 수정을 요청하니, 말로 길게 설명하던 디자인 피드백 과정이 훨씬 짧아질 수 있어요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "네이버·쿠팡·무신사, '피클' 등 외부 AI 에이전트 잇단 제한",
+      "one_line": "플랫폼의 외부 AI 에이전트 제한.",
+      "summary_1": "쿠팡은 4일부터 사전 서면승인 없이는 AI 에이전트·봇·크롤러 접근을 막는 정책을 시행해요. 무신사와 네이버도 피클의 대리 상담과 로그인 연동을 제한했어요.",
+      "summary_2": "피클은 이용자 대신 예약과 고객센터 문의를 처리하는 AI 에이전트예요. 10월 베타 시작 후 한 달 만에 40만 명이 썼어요.",
+      "summary_3": "기업들은 개인정보와 안정성을 이유로 들지만, 플랫폼의 광고·추천 영향력을 지키려는 조치라는 해석도 있어요. 15일 출시할 '모두의 AI'를 앞둔 정부도 고심 중이에요.",
+      "url": "https://surfit.io/link/R04Vn",
+      "link": "https://www.aitimes.com/news/articleView.html?idxno=218106&ref=surfit.io",
+      "source": "aitimes.com (via surfit)",
+      "select_reason": "네이버·쿠팡·무신사가 피클 같은 외부 AI 에이전트를 잇달아 막고 정부가 허용 여부를 검토하는, 국내 플랫폼들의 정책 움직임입니다.",
+      "headline": "쿠팡이 서면승인 없는 AI 에이전트 접근을 막았다",
+      "so_what": "에이전트가 사용자 대신 서비스를 쓰는 제품이라면, 이제 플랫폼의 허락 여부가 기능보다 먼저 확인할 조건이 됐어요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "뉴욕타임스, 그록 저작권 침해로 스페이스X 제소",
+      "one_line": "NYT의 스페이스X 저작권 소송.",
+      "summary_1": "뉴욕타임스가 월요일 샌프란시스코 연방법원에 스페이스X를 저작권 침해로 제소했어요. 기사를 무단으로 AI 챗봇 그록의 학습과 운영에 썼다는 주장이에요.",
+      "summary_2": "소송은 그록이 타임스 기사를 그대로 또는 거의 비슷하게 재생산한다고 주장해요. 그 결과 트래픽이 줄고 구독 수요도 감소한다고 해요.",
+      "summary_3": "타임스는 콘텐츠 라이선스 시장이 이미 있는데 허락도 보상도 없었다고 주장해요. 오픈AI, 마이크로소프트, 퍼플렉시티에 이은 또 한 건의 AI 기업 상대 소송이에요.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1051811/nyt-sues-elon-musks-spacex-grok-copyright",
+      "source": "theverge.com",
+      "select_reason": "뉴욕타임스가 그록 학습에 기사를 무단으로 썼다며 스페이스X를 제소한, AI 저작권 분쟁의 새 사건입니다.",
+      "headline": "뉴욕타임스가 그록 무단 학습을 이유로 스페이스X를 제소했다",
+      "so_what": "AI가 원문을 거의 그대로 내놓으면 원본 사이트 방문이 줄어요. AI 기능을 만들 때 데이터 출처와 라이선스를 더 꼼꼼히 따져야 해요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
