@@ -476,18 +476,31 @@ jobs:
               headers={"Content-Type": "application/json"},
               method="POST",
           )
-          try:
-              with urllib.request.urlopen(req, timeout=15) as resp:
-                  body = resp.read().decode('utf-8')
-                  print(f"[INFO] HTTP {resp.status} body={body}")
-                  result = json.loads(body)
-                  if result.get("status") != "ok":
-                      print(f"[ERROR] Agit 응답 비정상: {body}")
-                      raise SystemExit(1)
-                  print(f"[OK] Agit 글 ID: {result.get('id')}")
-          except urllib.error.HTTPError as e:
-              print(f"[HTTPError] {e.code} {e.reason} body={e.read().decode('utf-8', errors='replace')}")
-              raise
+          # 2026-12-08: 10:00 발행이 아지트 웹훅 연결 시간 초과로 실패했고, 재실행하자 바로 통과했다.
+          # 연결 단계 실패(URLError)만 다시 시도한다 — urllib은 요청을 보내기 전 실패만 URLError로 감싸므로
+          # 글이 두 번 올라가지 않는다. 응답 대기 중 시간 초과·HTTP 에러는 이미 올라갔을 수 있어 다시 시도하지 않는다.
+          import time
+          MAX_TRIES = 3
+          for attempt in range(1, MAX_TRIES + 1):
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      body = resp.read().decode('utf-8')
+                  break
+              except urllib.error.HTTPError as e:
+                  print(f"[HTTPError] {e.code} {e.reason} body={e.read().decode('utf-8', errors='replace')}")
+                  raise
+              except urllib.error.URLError as e:
+                  if attempt == MAX_TRIES:
+                      print(f"[ERROR] 아지트 연결 {MAX_TRIES}회 모두 실패: {e.reason}")
+                      raise
+                  print(f"[WARN] 아지트 연결 실패({attempt}/{MAX_TRIES}): {e.reason} — 30초 뒤 다시 시도")
+                  time.sleep(30)
+          print(f"[INFO] HTTP {resp.status} body={body}")
+          result = json.loads(body)
+          if result.get("status") != "ok":
+              print(f"[ERROR] Agit 응답 비정상: {body}")
+              raise SystemExit(1)
+          print(f"[OK] Agit 글 ID: {result.get('id')}")
 
           # 카웍 발행 완료 알림은 pending 정리까지 끝난 뒤 별도 스텝에서 발사한다.
           # 여기서는 알림에 필요한 값만 넘긴다.
