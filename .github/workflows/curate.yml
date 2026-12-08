@@ -186,7 +186,8 @@ jobs:
         run: |
           if [ "${LLM_BACKEND}" = "api" ]; then export ANTHROPIC_API_KEY="${API_KEY_FOR_API_MODE}"; fi
           unset API_KEY_FOR_API_MODE
-          python scripts/curate.py
+          # -u: 출력 버퍼링 끄기. 타임아웃으로 취소되면 버퍼에 남은 로그가 날아가 멈춘 지점을 못 찾는다(2026-12-08 사고).
+          python -u scripts/curate.py
 
       - name: Inject GNB into generated HTML
         run: python scripts/inject_gnb.py
