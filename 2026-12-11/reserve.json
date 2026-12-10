@@ -2,34 +2,6 @@
   "date": "2026-12-11",
   "reserves": [
     {
-      "title_ko": "Gemini 4 Live Translate, 구글 밋 번역 통화의 어색한 지연을 줄이다",
-      "one_line": "밋 실시간 번역 지연 절반으로.",
-      "summary_1": "구글 밋 음성 번역에 Gemini 4 Live Translate가 적용돼요. 번역이 시작되기까지 걸리는 시간이 3초 넘던 데서 2초 미만으로 줄어, 통화 흐름 속에서 대화가 더 자연스러워져요.",
-      "summary_2": "영어와 힌디어처럼 어순이 달라 어려운 언어쌍에서도 정확도가 올랐어요. 노트북 스피커에서 나온 자기 목소리를 다시 번역하는 에코 문제도 더 잘 걸러내요.",
-      "summary_3": "구글 AI 구독자에게 먼저 제공되고 워크스페이스 업무 계정은 곧 받아요. 구글 번역 앱에도 적용 중이며 스마트 안경에도 올 예정이에요. 구글은 음성 데이터를 저장하거나 학습에 쓰지 않는다고 해요.",
-      "url": "https://digitaltrends.com/computing/gemini-4-live-translate-cuts-the-awkward-lag-from-translated-google-meet-calls",
-      "link": "https://digitaltrends.com/computing/gemini-4-live-translate-cuts-the-awkward-lag-from-translated-google-meet-calls",
-      "source": "digitaltrends.com (web)",
-      "select_reason": "구글 밋 음성 번역이 Gemini 4 Live Translate로 바뀌면서 지연이 절반으로 줄어든 실제 기능 개선입니다.",
-      "headline": "구글 밋 번역 통화의 지연이 3초에서 2초 미만으로 줄었다",
-      "so_what": "1초 남짓한 차이지만 말이 끊기는 느낌이 줄어요. 실시간 기능을 설계할 때 지연 시간이 곧 사용 경험이라는 걸 잘 보여줘요.",
-      "thumb": "reserve-thumb-1.webp"
-    },
-    {
-      "title_ko": "미드저니 V9, 프롬프트를 쓰는 동안 이미지가 바뀝니다",
-      "one_line": "입력 중 실시간 이미지 미리보기.",
-      "summary_1": "미드저니 V9는 프롬프트를 입력하는 동안 이미지가 미리 보여요. 전송 전에도 지금까지 쓴 단어가 어떤 장면이 되는지 보며 다음 표현을 고르고 문장을 다듬을 수 있어요.",
-      "summary_2": "구도, 색, 화면 속 글자까지 미리 정한 작업에는 길고 복잡한 지시를 처리하는 '사고 모드'를 제공해요. 공개된 예시는 재질 표현과 포스터 속 다양한 글자를 보여줘요.",
-      "summary_3": "V9에는 생성 이미지를 고치는 새 편집 모델과 4K 업스케일러도 포함돼요. 과거 구독했다가 현재 유료 구독이 없는 계정에는 체험용 이미지 생성 25회분을 줘요.",
-      "url": "https://designcompass.org/2026/12/10/midjourney-v9-live-image-previews/",
-      "link": "https://designcompass.org/2026/12/10/midjourney-v9-live-image-previews/",
-      "source": "designcompass.org",
-      "select_reason": "미드저니 V9가 프롬프트를 쓰는 동안 이미지를 미리 보여주도록 생성 인터랙션 자체를 바꾼 출시 소식입니다.",
-      "headline": "미드저니 V9가 프롬프트를 입력하는 동안 이미지를 미리 보여준다",
-      "so_what": "결과를 기다렸다 고치는 대신 쓰면서 바로 조정할 수 있어요. 생성형 도구의 입력창이 실시간 편집 화면으로 바뀌고 있어요.",
-      "thumb": "reserve-thumb-2.webp"
-    },
-    {
       "title_ko": "House House, BDS 보이콧에 따라 '무제 거위 게임'을 엑스박스 스토어에서 내렸다",
       "one_line": "거위 게임, BDS 보이콧으로 엑스박스 철수.",
       "summary_1": "개발사 House House가 '무제 거위 게임'을 엑스박스 스토어에서 내렸다고 더버지에 확인했어요. 팔레스타인 주도 BDS 운동의 보이콧에 따른 결정이에요.",
