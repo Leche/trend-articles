@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-14",
+  "reserves": [
+    {
+      "title_ko": "충성 사용자의 연속 기록을 잃는 법: 듀오링고가 보여주는 AI 약속의 유혹",
+      "one_line": "듀오링고 AI 퍼스트 반발 분석.",
+      "summary_1": "필자가 모바일 디자인 수업에서 듀오링고 다큐 두 편을 보여주고 학생들의 인식을 비교했어요. 창업 이야기 후엔 혁신적·따뜻함이라 했지만, AI 퍼스트 영상 후엔 무신경·탐욕·불신으로 바뀌었어요.",
+      "summary_2": "같은 회사도 어떤 이야기로 보느냐에 따라 CEO, 조직 문화, 사용자, 미션의 인상이 크게 달라졌어요. 수업의 목적은 AI 도입의 영향과 영상의 프레이밍을 함께 살펴보는 것이었어요.",
+      "summary_3": "AI로 더 많은 일을 하겠다는 약속이 충성 사용자의 신뢰를 어떻게 흔드는지 짚는 글이에요. 제공된 본문은 앞부분뿐이라 이후 논의는 확인하지 못했어요.",
+      "url": "https://uxdesign.cc/how-to-lose-a-streak-of-loyal-users-13c01c2a93e9?source=rss----138adf9c44c---4",
+      "link": "https://uxdesign.cc/how-to-lose-a-streak-of-loyal-users-13c01c2a93e9?source=rss----138adf9c44c---4",
+      "source": "uxdesign.cc",
+      "select_reason": "듀오링고 사례로 AI를 앞세운 확장이 충성 사용자를 어떻게 잃게 하는지 짚은 디자인·프로덕트 에세이로, 예비 디자인 글로 둔다.",
+      "headline": "듀오링고 AI 퍼스트 영상을 본 학생들이 탐욕스럽다고 평가했다",
+      "so_what": "같은 회사도 AI를 어떻게 이야기하느냐에 따라 따뜻한 브랜드에서 못 믿을 회사가 돼요. AI 도입을 알릴 때는 메시지 설계도 제품만큼 중요해요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "레저, 탭루트 사용자에게 자금 이동 권고",
+      "one_line": "레저 비트코인 앱 결함 경고.",
+      "summary_1": "암호화폐 지갑 업체 Ledger가 2.6.0 미만 비트코인 앱에서 Taproot(bc1p) 주소 결함을 확인했어요. 해당 앱으로 송금한 적이 있다면 계정 전체를 위험하다고 보고 당일 자금을 옮기라고 했어요.",
+      "summary_2": "Galaxy Research가 결함을 찾아 약 1,200 BTC가 위험에 노출됐다고 추정했어요. 12월 초 비워진 Taproot 주소 22개가 이 결함과 들어맞는다고 해요. 복구 문구는 영향이 없어요.",
+      "summary_3": "Ledger는 10월 제3자 판매 하드웨어 지갑이 변조된 공급망 공격으로 약 8,600만 달러가 도난된 데 이어 또 보안 문제를 겪었어요.",
+      "url": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds",
+      "link": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds",
+      "source": "theverge.com",
+      "select_reason": "레저가 구버전 비트코인 앱 결함을 인정하고 Taproot 사용자에게 자금을 옮기라고 공지했다. 실제 보안 사고 대응 사례다.",
+      "headline": "레저가 탭루트 주소 사용자에게 당일 자금 이동을 권고했다",
+      "so_what": "복구 문구가 멀쩡해도 앱 버전 하나 때문에 자산이 털릴 수 있어요. 보안이 핵심인 제품일수록 업데이트를 알리는 방식이 신뢰를 가르게 돼요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "여기어때 웹 검색 개편기: 실무 경험이 녹아든 바이브 코딩",
+      "one_line": "바이브 코딩으로 만든 검색 모듈.",
+      "summary_1": "여기어때 개발자가 국내·해외 숙소, 항공, 해외 투어, 패키지 다섯 서비스의 웹 검색 모듈과 공통 헤더를 새로 만들었어요. 코드는 대부분 Claude Code가 썼어요.",
+      "summary_2": "명세를 한 번에 써서 넘기지 않고 큰 방향만 세운 뒤, 나누는 기준을 실물이 나올 때마다 대화로 확정했어요. 확정한 기준은 다음 작업의 전제가 됐어요.",
+      "summary_3": "기존 검색은 URL 해석, 이동, 트래킹, 최근 검색 저장까지 떠안은 갓 컴포넌트였어요. 재검색을 자기 서비스 안으로 한정하고 서비스 이동은 헤더 탭에 맡겼어요. 코드 비용이 사라져도 사람이 붙들 것은 무엇을 어디에 둘지예요.",
+      "url": "https://surfit.io/link/pzBDd",
+      "link": "https://techblog.gccompany.co.kr/%EC%97%AC%EA%B8%B0%EC%96%B4%EB%95%8C-%EC%9B%B9-%EA%B2%80%EC%83%89-%EA%B0%9C%ED%8E%B8%EA%B8%B0-d7d098586db1?source=rss----18356045d353---4&ref=surfit.io",
+      "source": "techblog.gccompany.co.kr (via surfit)",
+      "select_reason": "여기어때가 웹 검색을 개편하며 내린 결정을 다룬 국내 서비스 케이스 스터디다.",
+      "headline": "여기어때가 Claude Code로 다섯 서비스 검색 모듈을 다시 만들었다",
+      "so_what": "코드는 AI가 써도 무엇을 어디에 둘지는 사람이 정해야 해요. 기준을 대화로 하나씩 확정해 가는 방식은 기획자도 바로 써먹을 수 있어요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
