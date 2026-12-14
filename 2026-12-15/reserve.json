@@ -2,20 +2,6 @@
   "date": "2026-12-15",
   "reserves": [
     {
-      "title_ko": "유튜브, 책 전용 공간 youtube.com/books 시작",
-      "one_line": "북튜브를 모은 유튜브 책 전용 페이지.",
-      "summary_1": "유튜브가 미국에서 책 전용 페이지 youtube.com/books를 열었어요. 공식 도서와 요약, TBR 목록, 이론, 북클럽, 리뷰 영상을 한곳에 모았어요.",
-      "summary_2": "장르별 선반, TBR 목록에 담는 저장 기능, 청취와 라이브 독서 중 이어보기 기능이 들어갔어요. 유튜브 쇼핑으로 작가가 도서 판매 링크를 연결할 수도 있어요.",
-      "summary_3": "미국 14~44세 온라인 이용자의 69%가 북튜브류 영상을 봤다고 해요. 유튜브는 이미 있는 책 문화를 정리하는 첫 장이며 내년에 더 추가한다고 밝혔어요.",
-      "url": "https://blog.youtube/news-and-events/new-chapter-books-youtube/",
-      "link": "https://blog.youtube/news-and-events/new-chapter-books-youtube/",
-      "source": "blog.youtube",
-      "select_reason": "유튜브가 도서 영역으로 넓히는 새 기능을 공식 블로그에서 직접 발표한 소식입니다.",
-      "headline": "유튜브가 북튜브 영상을 모은 책 전용 페이지를 열었다",
-      "so_what": "이미 자라난 사용자 문화를 새로 만들지 않고 선반·TBR·이어보기로 정리했어요. 커뮤니티를 제품으로 바꿀 때 참고할 만한 사례예요.",
-      "thumb": "reserve-thumb-1.webp"
-    },
-    {
       "title_ko": "충성 사용자 스트릭을 잃는 법: 듀오링고가 보여준 AI 확대의 유혹",
       "one_line": "듀오링고로 본 AI 확대의 함정.",
       "summary_1": "저자는 모바일 디자인 수업에서 듀오링고 다큐 두 편을 보여주고 학생들에게 CEO, 문화, 사용자, 미션을 묘사하게 했어요. 첫 영상 뒤엔 혁신적, 따뜻함, 접근 가능한 교육이라 답했어요.",
