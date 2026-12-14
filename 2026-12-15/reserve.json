@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-15",
+  "reserves": [
+    {
+      "title_ko": "유튜브, 책 전용 공간 youtube.com/books 시작",
+      "one_line": "북튜브를 모은 유튜브 책 전용 페이지.",
+      "summary_1": "유튜브가 미국에서 책 전용 페이지 youtube.com/books를 열었어요. 공식 도서와 요약, TBR 목록, 이론, 북클럽, 리뷰 영상을 한곳에 모았어요.",
+      "summary_2": "장르별 선반, TBR 목록에 담는 저장 기능, 청취와 라이브 독서 중 이어보기 기능이 들어갔어요. 유튜브 쇼핑으로 작가가 도서 판매 링크를 연결할 수도 있어요.",
+      "summary_3": "미국 14~44세 온라인 이용자의 69%가 북튜브류 영상을 봤다고 해요. 유튜브는 이미 있는 책 문화를 정리하는 첫 장이며 내년에 더 추가한다고 밝혔어요.",
+      "url": "https://blog.youtube/news-and-events/new-chapter-books-youtube/",
+      "link": "https://blog.youtube/news-and-events/new-chapter-books-youtube/",
+      "source": "blog.youtube",
+      "select_reason": "유튜브가 도서 영역으로 넓히는 새 기능을 공식 블로그에서 직접 발표한 소식입니다.",
+      "headline": "유튜브가 북튜브 영상을 모은 책 전용 페이지를 열었다",
+      "so_what": "이미 자라난 사용자 문화를 새로 만들지 않고 선반·TBR·이어보기로 정리했어요. 커뮤니티를 제품으로 바꿀 때 참고할 만한 사례예요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "충성 사용자 스트릭을 잃는 법: 듀오링고가 보여준 AI 확대의 유혹",
+      "one_line": "듀오링고로 본 AI 확대의 함정.",
+      "summary_1": "저자는 모바일 디자인 수업에서 듀오링고 다큐 두 편을 보여주고 학생들에게 CEO, 문화, 사용자, 미션을 묘사하게 했어요. 첫 영상 뒤엔 혁신적, 따뜻함, 접근 가능한 교육이라 답했어요.",
+      "summary_2": "AI 우선 전략과 반발을 다룬 두 번째 영상 뒤에는 CEO를 눈치 없고 탐욕적이라 했어요. 문화는 스트레스와 불신, 사용자는 배신감, 미션은 성장과 비용 절감으로 바뀌었어요.",
+      "summary_3": "이 수업은 AI 도입 결정의 영향과 다큐의 프레임이 인식을 어떻게 바꾸는지 함께 보려는 목적이었어요. AI로 더 많이 하려는 선택이 신뢰에 미치는 영향을 생각하게 해요.",
+      "url": "https://uxdesign.cc/how-to-lose-a-streak-of-loyal-users-13c01c2a93e9?source=rss----138adf9c44c---4",
+      "link": "https://uxdesign.cc/how-to-lose-a-streak-of-loyal-users-13c01c2a93e9?source=rss----138adf9c44c---4",
+      "source": "uxdesign.cc",
+      "select_reason": "듀오링고 사례를 들어 AI로 더 많이 하겠다는 약속이 충성 사용자의 스트릭을 어떻게 무너뜨리는지 짚은 디자인 에세이입니다.",
+      "headline": "듀오링고 다큐 한 편에 학생들이 CEO를 탐욕적이라 불렀다",
+      "so_what": "AI로 더 많이 하려는 결정은 기능보다 신뢰를 먼저 건드려요. 쌓아온 브랜드 호감도 이야기 하나로 금방 뒤집힐 수 있어요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "마이크로소프트 365 12월 업데이트: Claude 기본 활성화와 사용량 기반 과금",
+      "one_line": "선택 안 하면 기본값이 적용되는 코파일럿.",
+      "summary_1": "12월 9일부터 선택하지 않은 영국·EU·EFTA 테넌트의 코파일럿에서 Anthropic의 Claude 모델이 기본으로 켜져요. 'Microsoft 365 앱에서만 허용' 옵션은 없어지고 모든 사용자로 옮겨져요.",
+      "summary_2": "Cowork, Code, Autopilot 같은 사용량 기반 경험은 2027년 1월 말부터 라이선스 사용자에게 보여요. 코파일럿 크레딧은 한도 이후에도 모델을 계속 쓰게 하는 기능이 추가돼요.",
+      "summary_3": "코파일럿 노트북은 팀용 워크스페이스로 바뀌고, 팀즈의 외부 노트테이커 봇 허용 목록 같은 관리 기능도 나와요. 핵심은 결정하지 않으면 마이크로소프트 기본값이 적용된다는 점이에요.",
+      "url": "https://changepilot.cloud/blog/december-2026-microsoft-365-updates-claude-copilot-teams",
+      "link": "https://changepilot.cloud/blog/december-2026-microsoft-365-updates-claude-copilot-teams",
+      "source": "changepilot.cloud (web)",
+      "select_reason": "MS가 코파일럿의 클로드 모델을 기본 활성화하는 정책 전환이라 의미가 크지만, 2차 출처여서 원문 확인이 필요합니다.",
+      "headline": "마이크로소프트가 EU 코파일럿에서 Claude를 기본으로 켠다",
+      "so_what": "관리자가 고르지 않으면 회사가 정한 값이 그대로 적용돼요. 도구를 도입할 때 기본 설정부터 확인하는 습관이 필요해요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
