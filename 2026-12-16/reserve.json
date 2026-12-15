@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "reserves": [
+    {
+      "title_ko": "클로드, iOS·안드로이드 위젯 만들기 지원",
+      "one_line": "말로 설명해 만드는 클로드 맞춤 위젯.",
+      "summary_1": "앤트로픽이 클로드에서 iOS와 안드로이드용 맞춤 위젯을 만드는 기능을 내놨어요. 앱스토어 심사 없이 기기에서 도는 미니 앱이에요.",
+      "summary_2": "원하는 위젯을 설명하면 클로드가 만들어줘요. 홈 화면 위젯 목록에 뜨고 채팅에서 바로 추가할 수 있으며, 연결된 앱이나 웹사이트를 지식 기반으로 써요.",
+      "summary_3": "프로, 맥스, 울트라 구독자가 쓸 수 있고 안드로이드 12 이상, iOS·iPadOS 26.4가 필요해요. 낫싱과 구글도 비슷한 위젯 생성 기능을 먼저 냈어요.",
+      "url": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+      "link": "https://techcrunch.com/2026/12/15/claude-now-lets-you-create-widgets-on-ios-and-android/",
+      "source": "techcrunch.com",
+      "select_reason": "Claude에서 앱스토어 심사 없이 내 폰에서 돌아가는 맞춤 위젯(미니 앱)을 iOS·안드로이드에 만들 수 있게 됐습니다.",
+      "headline": "클로드가 말로 설명하면 폰 홈 화면 위젯을 만들어준다",
+      "so_what": "앱스토어 심사 없이 쓰는 개인용 미니 앱이 생겼어요. 위젯을 기획하던 사람이 이제 직접 만들어 써 볼 수 있어요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "믹스폰트, AI 이미지 속 어긋난 글자를 서체로 만든 '슬롭 산스'",
+      "one_line": "AI 이미지의 어긋난 글자를 담은 서체.",
+      "summary_1": "믹스폰트가 AI 포스터에서 볼 법한 어긋난 글자를 손으로 그려 '슬롭 산스'를 만들었어요. 제작자가 글자를 하나씩 설계하고 검토했어요.",
+      "summary_2": "견본 문장은 챗봇 말투예요. 굵기 200~700과 기울임을 조절할 수 있고 영문, 숫자, 악센트 라틴 문자 등 322자를 담았지만 한글은 빠졌어요.",
+      "summary_3": "AI 이미지의 글자를 편집 가능한 텍스트로 옮긴 AI 시대의 서체 실험이에요. SIL 오픈 폰트 라이선스로 무료 배포돼요.",
+      "url": "https://designcompass.org/2026/12/11/mixfont-slop-sans-ai-typeface/",
+      "link": "https://designcompass.org/2026/12/11/mixfont-slop-sans-ai-typeface/",
+      "source": "designcompass.org (web)",
+      "select_reason": "믹스폰트가 AI 이미지 속 어긋난 글자 형태를 그대로 살려 서체 '슬롭 산스'로 만들었습니다. AI 시대를 보여주는 서체 디자인 결과물입니다.",
+      "headline": "믹스폰트가 AI 이미지의 어긋난 글자를 무료 서체로 만들었다",
+      "so_what": "AI가 남긴 흠집이 고칠 대상에서 고를 수 있는 스타일이 됐어요. 오픈 라이선스라 시안에 바로 넣어 볼 수 있어요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "디즈니+, 팬과 크리에이터의 틱톡 영상 선보인다",
+      "one_line": "디즈니+에 들어오는 틱톡 팬 영상.",
+      "summary_1": "이번 주 디즈니+ 숏폼 피드 '버츠'에 틱톡의 큐레이션 팬 영상이 올라와요. 첫 주제는 12월 18일 개봉하는 마블 영화 <어벤져스: 둠스데이>예요.",
+      "summary_2": "선별된 크리에이터는 버츠에서 새 관객을 만나고 디즈니 크리에이터 앰배서더 프로그램에도 초대돼요. 행사와 커리어 지원이 따라와요.",
+      "summary_3": "디즈니는 앱을 시청 허브 이상으로 키우고 있어요. 다만 크리에이터가 솔직한 평 대신 홍보 콘텐츠를 만드는 생태계가 될 수 있다는 지적도 있어요.",
+      "url": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/",
+      "link": "https://techcrunch.com/2026/12/14/disney-will-soon-include-tiktok-videos-from-fans-and-creators/",
+      "source": "techcrunch.com",
+      "select_reason": "디즈니+가 팬과 크리에이터의 틱톡 영상을 앱 안에 들이기로 했습니다. 스트리밍 서비스의 전략 전환이자 플랫폼 간 협업 사례입니다.",
+      "headline": "디즈니+가 숏폼 피드에 틱톡 팬 영상을 올린다",
+      "so_what": "스트리밍 앱이 팬 콘텐츠를 들여와 체류 시간을 늘리려 해요. 다만 솔직한 리뷰가 홍보 영상으로 바뀔 수 있다는 점은 지켜봐야 해요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
