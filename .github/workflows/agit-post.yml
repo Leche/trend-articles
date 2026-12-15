@@ -25,7 +25,7 @@ on:
 
 permissions:
   contents: write
-  actions: read
+  actions: write   # 옛 지문 영상뿐이면 발행 대기 중에 reel.yml 을 다시 띄운다(2026-12-15)
 
 # 2026-10-29: 10:00 cron 발행이 도는 1분 사이에 트리거 "즉시 게시"가 겹쳐 같은 글이 두 번 올라갔다.
 # 한 번에 하나만 돌게 줄 세우고(뒤 실행은 앞 실행이 끝난 뒤 시작), 아래 checkout 을 main 최신으로 받아
@@ -322,7 +322,16 @@ jobs:
                   return 'running'
               return 'success' if any(r['conclusion'] == 'success' for r in today) else 'failed'
 
+          def kick_reel():
+              # 오늘 영상은 다 만들어졌는데 지금 다이제스트와 지문이 다르고, 다시 만드는 실행도 없을 때 (2026-12-15).
+              # 봇 push 처럼 reel.yml 재생성이 안 걸린 경우를 여기서 한 번 더 잡는다 — 날짜를 넘겨 가드 없이 만든다.
+              req = urllib.request.Request(f"https://api.github.com/repos/{os.environ['REPO']}/actions/workflows/reel.yml/dispatches",
+                                           data=json.dumps({'ref': 'main', 'inputs': {'date': date}}).encode(), method='POST',
+                                           headers={'Authorization': f"Bearer {os.environ['GH_TOKEN']}", 'Accept': 'application/vnd.github+json'})
+              urllib.request.urlopen(req, timeout=20)
+
           vid, vurl, note = '', '', ''
+          kicked = False
           while True:
               d = ready()
               if d:
@@ -336,6 +345,20 @@ jobs:
                   note = f'reel_{st}'; print(f"[reel] 오늘 영상 생성 {st} — 기다리지 않음"); break
               if now() >= until:
                   note = 'timeout'; print(f"[reel] {os.environ.get('REEL_WAIT_UNTIL')} 까지 영상 없음 — 영상 없이 발행"); break
+              if st == 'success':
+                  # 오늘 생성은 다 끝났는데 맞는 영상이 없음 = 옛 다이제스트로 만든 영상뿐. 그냥 두면 11시까지 헛기다린다(12/15).
+                  if kicked:
+                      if now() - kicked_at < datetime.timedelta(minutes=3):
+                          print(f"[reel] {now():%H:%M} 다시 띄운 생성이 아직 안 잡힘 — 기다림"); time.sleep(30); continue
+                      note = 'stale'; print("[reel] 다시 만든 영상도 지금 다이제스트와 안 맞음 — 영상 없이 발행"); break
+                  if until - now() < datetime.timedelta(minutes=25):
+                      note = 'stale'; print("[reel] 옛 다이제스트 영상뿐인데 다시 만들 시간이 모자람 — 영상 없이 발행"); break
+                  try:
+                      kick_reel()
+                  except Exception as e:
+                      note = 'stale'; print(f"[reel] 영상 다시 만들기 요청 실패({e}) — 영상 없이 발행"); break
+                  kicked, kicked_at = True, now()
+                  print("[reel] 옛 다이제스트 영상뿐이라 요약 영상을 다시 만들도록 띄움"); time.sleep(30); continue
               print(f"[reel] {now():%H:%M} 대기 중(생성 상태 {st})"); time.sleep(60)
           out("video_id", vid); out("video_url", vurl); out("note", note)
           PYEOF
@@ -599,7 +622,8 @@ jobs:
 
           title = f"{'🧪 ' if test_mode else ''}Agit 발행 완료"
           reel_note = {'ok': ' 요약 영상도 함께 들어갔어요.', 'timeout': ' 요약 영상은 시간 안에 못 올라와 빠졌어요.',
-                       'reel_failed': ' 오늘 요약 영상 생성이 실패해 빠졌어요.', 'not_ready': ' 요약 영상은 아직 준비 전이라 빠졌어요.'}.get(os.environ.get('REEL_NOTE', ''), '')
+                       'reel_failed': ' 오늘 요약 영상 생성이 실패해 빠졌어요.', 'not_ready': ' 요약 영상은 아직 준비 전이라 빠졌어요.',
+                       'stale': ' 요약 영상이 수정 전 다이제스트 기준이라 빠졌어요.'}.get(os.environ.get('REEL_NOTE', ''), '')
           desc = (
               f"{date_label} 다이제스트가 "
               f"{'개인 아지트(테스트)' if test_mode else '트렌드림 아지트'}에 올라갔어요.{reel_note}"
