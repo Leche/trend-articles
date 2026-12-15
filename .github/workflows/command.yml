@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write   # 오늘 다이제스트를 고치면 reel.yml 을 직접 띄운다(scripts/kick_reel.sh)
 
 jobs:
   execute:
@@ -73,6 +74,13 @@ jobs:
           git pull --rebase
           git push
           echo "pushed=true" >> $GITHUB_OUTPUT
+
+      # 봇 push 는 reel.yml push 트리거를 못 띄워서, 오늘 다이제스트를 고쳤으면 직접 띄운다(2026-12-15).
+      - name: Kick reel if today's digest changed
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/kick_reel.sh
 
       - name: Trigger GitHub Pages deployment
         if: steps.push.outputs.pushed == 'true'
