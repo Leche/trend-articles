@@ -14,34 +14,6 @@
       "headline": "이스타항공이 로고에서 JET를 빼고 소문자 eastar로 바꿨다",
       "so_what": "꼬리날개 밖으로 잘려 나간 별부터 운동화 유니폼까지 하나의 언어로 이어져요. 리브랜딩을 어디까지 적용할지 정할 때 좋은 참고가 돼요.",
       "thumb": "reserve-thumb-1.webp"
-    },
-    {
-      "title_ko": "제미나이의 컴퓨터 사용 기능, 맥에서 무료로 제공",
-      "one_line": "맥 제미나이 컴퓨터 사용 무료화.",
-      "summary_1": "구글이 macOS 제미나이 앱의 컴퓨터 사용 기능을 무료로 풀었어요. 백그라운드 창에서 작동하고, 채팅에서 실시간 미리보기로 진행 상황을 볼 수 있어요.",
-      "summary_2": "PDF 사양을 웹 양식에 옮기거나 배송 견적을 비교하고, 사진을 일괄 편집하는 반복 작업을 맡길 수 있어요. 지난달 유료 구독자에게 먼저 나왔고, 미국·인도·일본·한국의 18세 이상 개인 계정에 영어로 열렸어요.",
-      "summary_3": "파일 생성, 구글 문서·시트 실시간 편집, 생성 파일 미리보기도 추가됐어요. 애플 메일, 메모, 미리 알림, 캘린더, 메시지 연결도 지원해요. 하루 전 오픈AI도 맥용 Skydive를 발표했어요.",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-      "link": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
-      "source": "theverge.com",
-      "select_reason": "구글이 macOS 제미나이 앱의 컴퓨터 사용 기능을 무료로 풀어, 오픈AI 스카이다이브와 데스크톱 에이전트 경쟁을 벌이는 빅테크 업데이트입니다.",
-      "headline": "구글이 맥 제미나이 앱의 컴퓨터 사용 기능을 무료로 풀었다",
-      "so_what": "오픈AI Skydive 발표 하루 뒤라 데스크톱 에이전트 경쟁이 붙었어요. 백그라운드에서 일하는 AI의 진행 표시와 확인 UX를 고민할 때예요.",
-      "thumb": "reserve-thumb-2.webp"
-    },
-    {
-      "title_ko": "개인정보위, AI 시대 보호 체계를 '사전 예방'으로 전환",
-      "one_line": "사후 제재에서 사전 예방으로 전환.",
-      "summary_1": "개인정보위가 사고 후 제재 중심에서 사전 예방과 신속한 피해 회복 중심으로 보호 체계를 바꿔요. 반복적·중대한 유출의 과징금을 강화했고, 공공기관 과징금 상한을 20억원에서 50억원으로 올렸어요.",
-      "summary_2": "내년 7월부터 주요 공공기관과 일정 규모 이상 민간 사업자에 ISMS-P 인증이 의무화돼요. 심사를 강화해 형식적인 인증에 그치지 않게 하고, 설계 단계부터 보호하는 프라이버시 바이 디자인도 확산해요.",
-      "summary_3": "AI 에이전트는 지시 수행에 필요한 최소한의 정보에만 접근하도록 통제해야 한다는 입장이에요. 이달 중 AI 에이전트와 스마트글래스 가이드라인을 마련하고, 스마트글래스는 촬영 표시 기능 등을 검토해요.",
-      "url": "https://www.koit.co.kr/news/articleView.html?idxno=210312",
-      "link": "https://www.koit.co.kr/news/articleView.html?idxno=210312",
-      "source": "koit.co.kr (web)",
-      "select_reason": "개인정보위가 AI 에이전트·스마트글래스 지침과 ISMS-P 의무화를 포함해 보호체계를 사전 예방 중심으로 바꾸겠다고 밝힌 국내 규제 방향입니다.",
-      "headline": "개인정보위가 공공기관 과징금 상한을 50억원으로 올렸다",
-      "so_what": "AI 에이전트는 꼭 필요한 정보에만 접근해야 한다는 입장이에요. 권한 요청 화면과 데이터 흐름을 출시 전에 다시 점검해 볼 때예요.",
-      "thumb": "reserve-thumb-3.webp"
     }
   ]
 }
