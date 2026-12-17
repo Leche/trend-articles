@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-18",
+  "reserves": [
+    {
+      "title_ko": "AI 에이전트에 엇갈린 배달 플랫폼…요기요는 열고 쿠팡이츠·배민은 닫고",
+      "one_line": "배달앱의 엇갈린 AI 에이전트 전략.",
+      "summary_1": "요기요는 오픈AI 닷츠에 이어 메타 뮤즈, 피클에도 배달 서비스를 연동하고 있어요. 반면 쿠팡이츠는 AI 이용 정책을 개정해 에이전트 접근을 막았고, 배민은 연동 기능을 제공하지 않아요.",
+      "summary_2": "배민과 쿠팡이츠의 합산 점유율은 지난해 92.89%예요. 요기요는 3.98%까지 떨어져 에이전트로 접점을 넓히려 해요. 반대편은 보안, 책임 소재, 광고 수익 모델 영향을 우려해요.",
+      "summary_3": "피클의 지난달 월간 이용자는 57만 7천 명으로 출시 첫 달의 17배예요. 과기정통부는 에이전트 신원 확인과 사고 시 책임 소재 같은 공통 기준을 논의하기 시작했어요.",
+      "url": "https://www.ajunews.com/view/20261216155051762",
+      "link": "https://www.ajunews.com/view/20261216155051762",
+      "source": "ajunews.com (web)",
+      "select_reason": "요기요는 외부 AI 에이전트 연동을 열고 쿠팡이츠·배민은 닫으며 배달 플랫폼의 대응이 갈렸어요. 독자가 골랐던 외부 에이전트 제한 기사의 후속이에요.",
+      "headline": "쿠팡이츠가 정책을 바꿔 AI 에이전트 접근을 막았다",
+      "so_what": "점유율 1·2위는 에이전트를 막고 4%도 안 되는 요기요만 열었어요. 에이전트에 서비스를 열지 말지를 시장에서의 위치가 정하고 있어요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "휴먼 인 더 루프 AI에는 '승인' 버튼 이상이 필요하다",
+      "one_line": "승인 버튼 너머의 실질적 통제 설계.",
+      "summary_1": "AI 에이전트가 명령 실행 허락을 처음 물었을 땐 모든 문장을 읽었지만, 일주일 뒤엔 거의 매번 '승인'을 눌렀다는 경험에서 출발하는 글이에요.",
+      "summary_2": "사람이 감독한다는 착각을 실제 통제로 바꿀 수 있다는 것이 핵심 주장이에요. 본문은 보안 확인 페이지에 막혀 확인하지 못했고, 피드 요약만 근거로 했어요.",
+      "summary_3": "승인 창이 반복되면 형식적인 클릭으로 굳어지기 쉬워요. 에이전트 제품을 설계하는 디자이너가 확인 단계를 다시 생각해 볼 계기가 돼요.",
+      "url": "https://uxdesign.cc/human-in-the-loop-ai-needs-more-than-an-approve-button-682a1b9e45d3?source=rss----138adf9c44c---4",
+      "link": "https://uxdesign.cc/human-in-the-loop-ai-needs-more-than-an-approve-button-682a1b9e45d3?source=rss----138adf9c44c---4",
+      "source": "uxdesign.cc",
+      "select_reason": "AI 에이전트의 '승인' 버튼이 형식적인 감독으로 흐르는 문제를 짚고, 디자인으로 실제 통제권을 주는 방법을 다뤄요.",
+      "headline": "AI 에이전트 승인 창은 일주일이면 습관적인 클릭이 된다",
+      "so_what": "확인 창을 넣었다고 사람이 통제하는 건 아니에요. 에이전트 제품이라면 언제, 무엇을 물을지부터 다시 설계해야 해요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "구글, 학교와 학부모에게 AI 제품 제어 기능 제공",
+      "one_line": "학교·가정용 AI 검색 제어 기능.",
+      "summary_1": "구글이 미국 연방거래위원회(FTC)와의 합의에 따라 학교와 가정에 AI 제어권을 줘요. 앞으로 몇 달 안에 K-12 관리자가 AI 개요, AI 모드, 렌즈가 없는 검색 버전을 고를 수 있어요.",
+      "summary_2": "학부모도 패밀리 링크로 자녀 계정에 같은 설정을 할 수 있어요. 학교의 Gemini는 기본적으로 꺼져 있고, 학년 같은 학생 그룹별로 검색 경험을 정할 수 있어요.",
+      "summary_3": "구글은 학습 가드레일을 갖춘 AI 기능도 계속 제공한다고 해요. 숙제를 단계별로 안내하는 검색 속 '가이드 학습'을 시범 운영하고, 사용 여부는 학교가 선택해요.",
+      "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+      "link": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+      "source": "blog.google",
+      "select_reason": "구글이 학교와 부모가 학생의 AI 제품 사용을 관리할 수 있는 통제 기능을 내놨어요. 청소년 보호 흐름에 맞는 빅테크의 정책 소식이에요.",
+      "headline": "구글이 FTC 합의로 학교에 AI 없는 검색을 고르게 했다",
+      "so_what": "AI를 끌 수 있는 선택지가 규제 합의로 생겼어요. 학년 같은 사용자 그룹마다 AI 노출을 조절하는 설정이 기본 요건이 될 수 있어요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
