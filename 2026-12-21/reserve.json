@@ -2,20 +2,6 @@
   "date": "2026-12-21",
   "reserves": [
     {
-      "title_ko": "ChatGPT의 인텔리전트 UI는 이렇게 만들었어요",
-      "one_line": "답변마다 UI를 만드는 ChatGPT.",
-      "summary_1": "OpenAI가 ChatGPT가 답변에 맞는 전용 인터페이스로 응답하게 하는 '인텔리전트 UI'를 소개했어요. 텍스트 답변이 모델 능력의 한계가 됐다는 문제의식에서 출발했어요.",
-      "summary_2": "이를 위해 새 응답 형식과 서버 측 컴파일러, 클라이언트 런타임, 플랫폼 네이티브 렌더러를 응답 스택에 넣었어요. 출시 이후 ChatGPT 응답 시스템에서 가장 큰 업데이트 중 하나라고 해요.",
-      "summary_3": "예시로 별 궤적 설명, 초안 변경 비교, 레시피 환산, 시차 시간표, 5K 기록 차트가 나와요. 응답 형식이 사용자가 보는 것과 상호작용 방식을 함께 정해요.",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui",
-      "link": "https://openai.com/index/how-we-built-intelligent-ui",
-      "source": "openai.com",
-      "select_reason": "OpenAI가 ChatGPT의 Intelligent UI를 새 응답 포맷, 컴파일러, 플랫폼별 렌더러로 만든 과정을 직접 공개한 프로덕트 케이스 스터디예요.",
-      "headline": "오픈AI가 챗GPT 답변마다 전용 화면을 그리게 했다",
-      "so_what": "답변의 모양까지 모델이 정하면 디자이너가 짜던 화면 일부를 AI가 맡게 돼요. 응답 형식 설계가 새로운 디자인 영역이 될 수 있어요.",
-      "thumb": "reserve-thumb-1.webp"
-    },
-    {
       "title_ko": "맥용 퍼플렉시티, 코덱스·클로드 코드 설정 가져오기 지원",
       "one_line": "퍼플렉시티 맥 앱의 설정 가져오기.",
       "summary_1": "맥용 퍼플렉시티가 OpenAI 코덱스와 앤트로픽 클로드 코드의 프로젝트, 스킬, 커넥터를 가져오는 기능을 추가했어요. 설정의 Import 메뉴에서 골라 가져와요.",
