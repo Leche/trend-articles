@@ -402,8 +402,32 @@ def _pw_available():
         return False
 
 
+# ─── 연결 안 되는 사이트 기억 ─────────────────────────────────
+# 2026-12-23: 러너에서 designcompass·brunch 로 연결 자체가 안 되는데 폴백 4단계를 다 밟고, 요약 단계에서
+# 또 처음부터 시도해 기사 하나에 5분 반씩 쓰다 25분 제한에 잘렸다. 연결 실패가 두 번 쌓인 사이트는
+# 그 실행에서 다시 열지 않는다. 403·로그인 벽처럼 응답이 오는 경우는 세지 않는다(폴백으로 뚫리는 사이트들).
+_conn_fails = {}
+
+
+def _note_conn_fail(url, e):
+    """연결 자체가 안 된 예외면 기록. 리다이렉트 뒤에 막혔으면(서핏 링크 → 브런치) 막힌 쪽 호스트를 센다."""
+    reason = getattr(e.args[0], "reason", None) if e.args else None
+    if not (isinstance(e, requests.exceptions.ConnectTimeout)
+            or type(reason).__name__ in ("NewConnectionError", "ConnectTimeoutError", "NameResolutionError")):
+        return
+    failed = getattr(getattr(e, "request", None), "url", None) or url
+    for key in {url, urlparse(failed).netloc.lower()}:
+        _conn_fails[key] = _conn_fails.get(key, 0) + 1
+
+
+def _is_down(url):
+    return max(_conn_fails.get(url, 0), _conn_fails.get(urlparse(url).netloc.lower(), 0)) >= 2
+
+
 def fetch_page_playwright(url, timeout=30000):
     """Playwright 헤드리스 브라우저로 페이지 접근 (JS 렌더링 지원)"""
+    if _is_down(url):
+        return None
     try:
         from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
         with sync_playwright() as p:
@@ -420,6 +444,10 @@ def fetch_page_playwright(url, timeout=30000):
             except PlaywrightTimeout:
                 # 영상·분석 요청이 계속 도는 페이지(openai.com 등)는 네트워크가 조용해지지 않는다.
                 # 문서 자체는 이미 로드됐을 수 있으니 버리지 말고 지금 상태로 읽는다.
+                if page.url == "about:blank":  # 문서가 아예 안 열림 — 이 상태로 읽으면 100초 넘게 매달린다
+                    print("  ⚠️  Playwright 접근 실패: 페이지가 열리지 않음")
+                    browser.close()
+                    return None
                 print("  ⏳ 네트워크 대기 시간 초과 — 지금까지 로드된 내용으로 진행")
             # SPA 렌더링 대기: body 내 텍스트가 충분히 로드될 때까지 추가 대기
             try:
@@ -479,6 +507,7 @@ def _fetch_googlebot(url, timeout=15):
             print(f"  ✅ Googlebot UA로 콘텐츠 확보 성공")
             return r.text
     except Exception as e:
+        _note_conn_fail(url, e)
         print(f"  ⚠️  Googlebot UA 접근 실패: {e}")
     return None
 
@@ -544,6 +573,9 @@ def fetch_page(url, timeout=15):
     브런치처럼 봇 UA를 로그인 페이지로 302 리다이렉트하는 사이트는 requests·Playwright
     양쪽 다 튕기므로, 검색 크롤러엔 본문을 여는 Googlebot UA를 우선 시도한다.
     """
+    if _is_down(url):
+        print(f"  ⏭️  연결 안 되는 사이트 — 건너뜀: {url}")
+        return None
     html = None
     auth_wall = False
     try:
@@ -558,6 +590,7 @@ def fetch_page(url, timeout=15):
         else:
             print(f"  ⚠️  {url} HTML은 받았으나 텍스트 콘텐츠 부족, 재시도")
     except Exception as e:
+        _note_conn_fail(url, e)
         print(f"  ⚠️  {url} requests 접근 실패: {e}")
 
     # Googlebot UA 폴백 (인증벽/콘텐츠부족 모두 유효 — 캐시보다 신뢰도 높아 먼저 시도)
@@ -565,6 +598,9 @@ def fetch_page(url, timeout=15):
     gb_html = _fetch_googlebot(url, timeout)
     if gb_html:
         return gb_html
+    if _is_down(url):
+        print(f"  ⏭️  연결이 안 됨 — 브라우저 재시도 없이 포기: {url}")
+        return None
 
     # Playwright 폴백 (인증벽이면 어차피 튕기므로 건너뜀)
     if not auth_wall and _pw_available():
@@ -1055,6 +1091,8 @@ def _parse_feed(xml_text, feed_url):
 def fetch_feed(url, timeout=15):
     """피드 XML 가져오기. 봇을 막는 사이트는 Googlebot UA 로 한 번 더 시도한다."""
     for headers in (HEADERS, GOOGLEBOT_HEADERS):
+        if _is_down(url):
+            return None
         try:
             r = requests.get(url, headers=headers, timeout=timeout)
             head = r.text[:2000]
@@ -1062,6 +1100,7 @@ def fetch_feed(url, timeout=15):
                 return r.text
             print(f"  ⚠️  피드 응답 이상 (http {r.status_code}): {url}")
         except Exception as e:
+            _note_conn_fail(url, e)
             print(f"  ⚠️  피드 접근 실패: {url} → {e}")
     return None
 
