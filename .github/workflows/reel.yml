@@ -87,7 +87,9 @@ jobs:
       - name: 의존성
         if: steps.guard.outputs.run == 'true'
         run: |
-          bash scripts/install_ffmpeg.sh
+          # 영상은 ffmpeg 없이는 못 만든다. 2026-12-23 밤 내려받기가 느려 90초 제한으로는 3번째에야 겨우 깔렸다 →
+          # 여기선 한 번에 5분까지 기다린다(최대 15분, 잡 제한은 90분).
+          FFMPEG_TRY_SECONDS=300 bash scripts/install_ffmpeg.sh
           pip install --quiet numpy
           npm install -g @anthropic-ai/claude-code > /dev/null
           (cd reel/vendor/showreel/scripts && npm ci --no-audit --no-fund > /dev/null)
