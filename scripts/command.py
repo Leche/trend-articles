@@ -40,7 +40,7 @@ print(f"📝 명령: {COMMAND_PROMPT}")
 def interpret_command(prompt: str) -> dict:
     response = llm.create(
         llm.client(),
-        model="claude-sonnet-5-5",
+        model="claude-sonnet-5-6",
         max_tokens=2000,  # 2026-10-13 Haiku 4.5 → Sonnet 5.5 (cli 백엔드 공용, thinking 포함)
         output_config={"effort": "low"},
         system="""당신은 트렌드림 기사 큐레이션 관리 도구의 명령 해석기입니다.
@@ -91,7 +91,7 @@ def ai_identify_changes(context_html: str, instruction: str) -> list:
     """HTML 섹션과 지시를 받아 [{old, new}] 변경 쌍 반환"""
     response = llm.create(
         llm.client(),
-        model="claude-sonnet-5-5",
+        model="claude-sonnet-5-6",
         max_tokens=3000,
         output_config={"effort": "low"},
         system="""당신은 HTML 텍스트 편집 도우미입니다.
@@ -247,7 +247,7 @@ def ai_sync_with_source(article_section: str, source: dict, instruction: str) ->
     """원본 기사와 다이제스트 섹션을 받아 [{old, new}] 교정 쌍 반환"""
     response = llm.create(
         llm.client(),
-        model="claude-sonnet-5-5",
+        model="claude-sonnet-5-6",
         max_tokens=8000,  # thinking 이 max_tokens 에 포함된다 — 교정 JSON ≈ 1K + thinking
         output_config={"effort": "low"},
         system="""당신은 트렌드림 다이제스트 편집 도우미입니다.

@@ -28,7 +28,7 @@ from digest_hash import local_hash  # noqa: E402
 VOICE = "Ldr6pbPAWs2LIP4OPHYn"            # Hani (리체 선택)
 TTS_MODEL = "eleven_v3"
 TTS_SETTINGS = {"stability": 0.5, "similarity_boost": 0.8}
-LLM_MODEL = os.environ.get("REEL_MODEL", "claude-opus-5-5")
+LLM_MODEL = os.environ.get("REEL_MODEL", "claude-opus-5-6")
 FULL_COUNT = 5                            # agit-post.yml 과 같다: 1~5 본문형, 나머지는 "이것도 함께 실렸어요"
 FPS = 30
 MUSIC = ROOT / "assets/music_D.mp3"       # 리체가 고른 칠 트랩 샘플 D(30초)
