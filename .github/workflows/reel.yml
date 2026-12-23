@@ -87,7 +87,7 @@ jobs:
       - name: 의존성
         if: steps.guard.outputs.run == 'true'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          bash scripts/install_ffmpeg.sh
           pip install --quiet numpy
           npm install -g @anthropic-ai/claude-code > /dev/null
           (cd reel/vendor/showreel/scripts && npm ci --no-audit --no-fund > /dev/null)
