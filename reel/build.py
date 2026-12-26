@@ -27,7 +27,8 @@ from digest_hash import local_hash  # noqa: E402
 
 VOICE = "Ldr6pbPAWs2LIP4OPHYn"            # Hani (리체 선택)
 TTS_MODEL = "eleven_v3"
-TTS_SETTINGS = {"stability": 0.5, "similarity_boost": 0.8}
+TTS_SETTINGS = {"stability": 0.0, "similarity_boost": 0.8}   # 억양을 풀어 준다(2026-12-26 리체가 듣고 고름)
+TTS_TAG = "[conversational] "                              # 문단마다 앞에 붙이는 말투 지시. 소리로 읽히지 않는다
 LLM_MODEL = os.environ.get("REEL_MODEL", "claude-opus-5-6")
 FULL_COUNT = 5                            # agit-post.yml 과 같다: 1~5 본문형, 나머지는 "이것도 함께 실렸어요"
 FPS = 30
@@ -155,7 +156,21 @@ def paragraphs(sc, date):
             paras.append({"id": "branch", "text": BRANCH, "tts": BRANCH})
         paras.append({"id": f"a{a['num']}", "text": a["text"], "tts": a["tts"]})
     paras.append({"id": "outro", "text": OUTRO, "tts": OUTRO})
+    keys = {f"a{a['num']}": a.get("key_tts", "") for a in sc["articles"]}
+    for p in paras:
+        p["say"] = say(p["tts"], keys.get(p["id"], ""))
     return paras
+
+
+def say(tts, keep=""):
+    """성우에게 보내는 글: 마지막 문장의 첫 쉼표를 말줄임표로 바꿔 숨 쉴 자리를 만든다.
+    글자 수가 그대로라 자막·큐 시각 계산은 tts 기준 그대로 맞는다. 화면에 띄울 숫자(keep)가 걸리면 바꾸지 않는다."""
+    i = tts.rstrip().rstrip(".").rfind(". ") + 1
+    j = tts.find(",", i)
+    if j < 0:
+        return tts
+    out = tts[:j] + "…" + tts[j + 1:]
+    return out if not keep or keep in out else tts
 
 
 def norm(s):
@@ -163,7 +178,8 @@ def norm(s):
 
 
 def voice(paras, work, max_takes=2):
-    full = "\n\n".join(p["tts"] for p in paras)
+    plain = "\n\n".join(p["tts"] for p in paras)
+    full = "\n\n".join(TTS_TAG + p["say"] for p in paras)
     best = None
     for k in range(max_takes):
         out = work / "audio/take" / f"take{k}.mp3"; out.parent.mkdir(parents=True, exist_ok=True)
@@ -171,7 +187,7 @@ def voice(paras, work, max_takes=2):
         got = eleven.stt(str(out)).get("text", "")
         want = " ".join(p["text"] for p in paras)
         sim = max(difflib.SequenceMatcher(None, norm(got), norm(want)).ratio(),
-                  difflib.SequenceMatcher(None, norm(got), norm(full)).ratio())
+                  difflib.SequenceMatcher(None, norm(got), norm(plain)).ratio())
         print(f"   🎙  테이크 {k}: 받아쓰기 유사도 {sim:.3f}")
         if best is None or sim > best[0]:
             best = (sim, out)
@@ -201,7 +217,7 @@ def split_take(take, paras, work):
         return bt
     pos, spans = 0, []
     for p in paras:
-        t = p["tts"].strip()
+        t = p["say"].strip()
         i = full.index(t[:12], pos); j = i + len(t) - 1
         j = min(j, len(full) - 1); pos = j + 1; spans.append((i, j))
     cuts = [0.0] + [quietest(st[spans[k][1]] + 0.05, max(st[spans[k + 1][0]] + 0.05, st[spans[k][1]] + 0.15))
@@ -231,7 +247,7 @@ def place(paras, rep, sc, work):
         prev = at + r["speech_end"]
         cues = {}
         if p["id"] == "intro":
-            cues = {"brand": "트렌드림", "hook": sc["hook"]["tts"].split()[0]}
+            cues = {"brand": "트렌드림", "hook": sc["hook"]["tts"].split()[0].rstrip(",.")}
         elif p["id"] == "branch":
             cues = {"branch": "함께"}
         elif p["id"] == "outro":
