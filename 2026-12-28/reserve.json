@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-28",
+  "reserves": [
+    {
+      "title_ko": "인기 할 일 앱 Things, 이제 ChatGPT·Claude와 연동",
+      "one_line": "MCP로 AI에 문을 연 할 일 앱.",
+      "summary_1": "애플의 2026년 올해의 Mac 앱인 Things가 MCP 지원을 공개 베타로 시작했어요. ChatGPT나 Claude와 대화하면서 할 일과 목록을 만들고 프로젝트를 정리할 수 있게 됐어요.",
+      "summary_2": "서버는 두 가지예요. Mac에서 도는 로컬 서버는 AI에 Things 데이터 전체 접근을 주고, 클라우드 서버는 모바일에서도 쓸 수 있지만 입력과 편집만 하고 기존 데이터는 읽지 못해요.",
+      "summary_3": "생산성 앱이 사용자가 이미 쓰는 AI에 자신을 연결하는 흐름을 보여줘요. 편의를 넓히면서도 사용 환경에 따라 읽기 권한을 나눈 설계가 참고할 만해요.",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "link": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "source": "techcrunch.com (web)",
+      "select_reason": "디자인으로 사랑받는 할 일 앱 Things가 ChatGPT와 Claude 연동을 시작한 구체적인 기능 출시입니다.",
+      "headline": "할 일 앱 Things가 클라우드 AI에는 기존 데이터 읽기를 막았다",
+      "so_what": "AI 연동을 기획한다면 기능 목록보다 권한 범위를 먼저 정해야 해요. 쓰기만 열고 읽기는 닫아두는 선택지도 있다는 걸 보여줘요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "다크룸, 원본과 보정본을 실시간 비교하는 분할 화면 추가",
+      "one_line": "보정하며 원본과 바로 비교하는 화면.",
+      "summary_1": "사진 편집 앱 다크룸이 7.8 버전에 원본 비교 방식 두 가지를 추가했어요. 한 사진 위에서 경계선을 움직이거나 두 장을 나란히 놓고, 보정 결과를 실시간으로 확인할 수 있어요.",
+      "summary_2": "기존에는 사진을 길게 눌러 원본을 봐야 해서 직전의 색을 기억해 비교해야 했어요. 눈이 따뜻한 색감에 금세 적응하면 의도보다 색을 과하게 바꾸기 쉬운 문제가 있었어요.",
+      "summary_3": "기억에 의존하던 비교를 화면에 함께 보여주는 방식으로 바꾼 사례예요. 확대와 이동이 양쪽에 똑같이 반영되는 등 세부 비교를 돕는 인터랙션도 눈여겨볼 만해요.",
+      "url": "https://designcompass.org/2026/12/23/darkroom-photo-editor-split-compare/",
+      "link": "https://designcompass.org/2026/12/23/darkroom-photo-editor-split-compare/",
+      "source": "designcompass.org",
+      "select_reason": "길게 눌러 원본을 보던 방식을 실시간 분할 비교로 바꾼 다크룸의 UI 결정을 자세히 볼 수 있습니다.",
+      "headline": "사진 앱 다크룸이 보정 중에도 원본을 나란히 띄운다",
+      "so_what": "눈은 바뀐 색에 금세 익숙해져서 기억만으로는 과한 보정을 알아채기 어려워요. 비교 기준을 화면에 남겨두면 판단이 한결 쉬워져요.",
+      "thumb": "reserve-thumb-2.webp"
+    },
+    {
+      "title_ko": "래빗 R1, OS3 개편으로 '부활' 선언",
+      "one_line": "에이전트 OS로 다시 태어난 AI 기기.",
+      "summary_1": "래빗이 AI 전용 기기 R1에 '에이전틱 운영체제' OS3를 적용하고 이를 '부활'이라 불렀어요. 배터리 사용 시간이 개선됐고, 여러 에이전트와 더 나아진 바이브 코딩을 지원해요.",
+      "summary_2": "R1은 2024년 출시 당시 성능 부족과 낮은 완성도로 혹평받았어요. 이제는 OS3가 돌아가는 여러 기기 중 하나로, 다른 컴퓨터의 에이전트를 음성으로 부리는 리모컨 역할을 해요.",
+      "summary_3": "AI 하드웨어의 무게중심이 단독 기기에서 여러 기기를 잇는 에이전트 소프트웨어로 옮겨가는 모습이에요. 전용 기기가 스마트폰 앱보다 나은 이유는 여전히 물음으로 남아요.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "link": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "theverge.com",
+      "select_reason": "혹평받은 AI 기기 래빗 R1이 OS3로 소프트웨어를 전면 개편해 재기를 시도하는 움직임입니다.",
+      "headline": "래빗이 혹평받은 AI 기기 R1을 에이전트 리모컨으로 되살렸다",
+      "so_what": "첫 평가가 나빴던 제품도 역할을 좁혀 다시 쓸모를 찾을 수 있어요. 다만 스마트폰 앱 대신 이 기기를 들 이유는 아직 더 증명해야 해요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
