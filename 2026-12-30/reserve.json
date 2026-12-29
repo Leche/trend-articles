@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-30",
+  "reserves": [
+    {
+      "title_ko": "테슬라, 첫 사이버캡을 개인 고객에게 인도",
+      "one_line": "테슬라 사이버캡의 첫 개인 인도.",
+      "summary_1": "테슬라가 운전대와 페달이 없는 2인승 로보택시 사이버캡을 처음으로 개인 고객에게 인도했어요. 첫 고객은 오스틴 테슬라 오너 클럽 창립자 맷 홈이에요.",
+      "summary_2": "일부 개인 구매자에게 2만 9,990달러에 팔고 월 299달러 구독료를 받아요. 오스틴, 댈러스, 마이애미처럼 로보택시 서비스가 승인된 지역에서만 이용할 수 있어요.",
+      "summary_3": "미국 도로교통안전국은 이 차량이 안전 기준을 충족하는지 조사하고 있어요. 현행 연방 기준은 브레이크 페달 같은 수동 조작 장치와 거울을 요구해요.",
+      "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+      "link": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+      "source": "techcrunch.com (web)",
+      "select_reason": "테슬라 사이버캡이 처음으로 개인 고객에게 인도된, 새로운 제품 형태의 실제 출시 소식입니다.",
+      "headline": "테슬라가 운전대 없는 사이버캡을 개인 고객에게 처음 넘겼다",
+      "so_what": "제품은 고객 손에 닿았는데 안전 기준은 아직 페달과 거울을 전제로 해요. 익숙한 조작 장치를 없앨 땐 그 역할을 무엇이 대신할지부터 답해야 해요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "UX 리서치 종합을 AI에게 맡길 때의 위험",
+      "one_line": "AI 리서치 요약의 함정과 대비.",
+      "summary_1": "AI가 만든 요약은 사실관계가 정확하더라도 프로덕트 팀을 잘못된 방향으로 이끌 수 있어요. UX 리서치 종합을 AI에게 맡길 때 살펴야 할 위험이에요.",
+      "summary_2": "매끄럽게 정리된 종합 결과는 바탕이 된 근거의 복잡한 모습을 가릴 수 있어요. 결과가 일관돼 보인다고 해서 근거까지 단순한 것은 아니에요.",
+      "summary_3": "팀에 필요한 것은 결론만이 아니라 의사결정 뒤에 있는 추론 과정을 지키는 일이에요. AI 요약을 활용할 때 그 안전장치를 함께 고민해야 해요.",
+      "url": "https://uxdesign.cc/the-danger-of-delegating-ux-research-synthesis-to-ai-d743f4f0b51e?source=rss----138adf9c44c---4",
+      "link": "https://uxdesign.cc/the-danger-of-delegating-ux-research-synthesis-to-ai-d743f4f0b51e?source=rss----138adf9c44c---4",
+      "source": "uxdesign.cc",
+      "select_reason": "사실관계가 맞는 AI 요약도 제품팀의 판단을 그르칠 수 있음을 짚은 UX 리서치 에세이입니다.",
+      "headline": "AI가 쓴 UX 리서치 요약은 사실이 맞아도 팀을 오도한다",
+      "so_what": "오류만 검수해서는 매끄러운 요약에 가려진 엇갈린 근거를 놓치기 쉬워요. 결론 옆에 원자료와 판단 이유를 함께 남겨두면 팀이 되짚어볼 수 있어요.",
+      "thumb": "reserve-thumb-2.webp"
+    }
+  ]
+}
