@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-31",
+  "reserves": [
+    {
+      "title_ko": "인도 비영리단체 \"경쟁 AI 허용 않으면 왓츠앱의 Muse 차단해야\"",
+      "one_line": "왓츠앱 AI 독점에 대한 인도의 제소.",
+      "summary_1": "인도의 한 비영리단체가 경쟁당국에 메타를 제소했어요. 왓츠앱에서 외부 AI 비서의 접근을 복원하지 않는다면, 그동안 메타의 AI 비서 Muse 제공과 홍보를 막아 달라는 요청이에요.",
+      "summary_2": "메타는 왓츠앱 비즈니스 API에서 외부 AI 에이전트를 차단한 지 이틀 만에 인도에 Muse를 출시했어요. 인도는 이용자가 5억 명이 넘는 왓츠앱의 최대 시장이에요.",
+      "summary_3": "단체는 메타가 메신저 지배력을 이용해 Muse에 부당한 우위를 준다고 주장해요. 경쟁당국은 접수를 확인했지만 아직 추가 자료는 요청하지 않은 것으로 전해졌어요.",
+      "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "link": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "source": "techcrunch.com (web)",
+      "select_reason": "왓츠앱의 경쟁 AI 비서 허용 문제가 인도 경쟁당국으로 번진 사례로, 에이전트 개방 논쟁의 규제 쪽 전개를 보여줘요.",
+      "headline": "메타가 외부 AI를 막은 지 이틀 만에 인도 왓츠앱에 Muse를 내놨다",
+      "so_what": "메신저에 AI 비서를 얹어 배포하는 전략이 규제 대상이 될 수 있어요. 남의 플랫폼에 기대는 제품이라면 접근이 끊길 때의 대안도 필요해요.",
+      "thumb": "reserve-thumb-1.webp"
+    },
+    {
+      "title_ko": "2026년 앱 순위 총정리",
+      "one_line": "챗GPT의 10위권 진입.",
+      "summary_1": "2026년 앱 순위를 정리한 자료에서 챗GPT가 10위권에 진입했어요. AI 서비스가 상위권 앱들과 어깨를 나란히 하게 됐다는 점이 눈에 띄어요.",
+      "summary_2": "앱 시장 분석 서비스 와이즈앱의 인사이트로 연결되는 자료예요. 한 해 동안의 앱 순위 흐름을 살펴볼 수 있는 주제를 다루고 있어요.",
+      "summary_3": "제품을 기획한다면 챗GPT의 순위 진입을 이용자 습관 변화의 신호로 참고할 만해요. 순위 산정 기준과 세부 수치는 원문에서 확인해 보세요.",
+      "url": "https://surfit.io/link/vn0nl",
+      "link": "https://www.wiseapp.co.kr/insight/detail/1178/app-rankings-in-korea?ref=surfit.io",
+      "source": "wiseapp.co.kr (via surfit)",
+      "select_reason": "챗GPT의 10위권 진입 등 2026년 국내 앱 이용 판도를 데이터로 정리해 연말에 보기 좋은 자료예요.",
+      "headline": "챗GPT가 와이즈앱의 2026년 앱 순위에서 10위권에 진입했다",
+      "so_what": "AI 서비스가 일부 얼리어답터의 도구를 넘어 일상 앱과 비교되는 자리에 왔어요. 우리 이용자가 이미 대화형 화면에 익숙한지 점검해 볼 때예요.",
+      "thumb": "reserve-thumb-2.jpg"
+    },
+    {
+      "title_ko": "레이라이트, AI가 만든 모션을 레이어로 직접 편집",
+      "one_line": "AI 모션을 레이어로 고치는 편집 도구.",
+      "summary_1": "모션 디자인 도구 레이라이트에서는 AI가 만든 영상의 요소를 레이어로 나눠 직접 고칠 수 있어요. 버튼 색이나 속도 곡선을 바꾸려고 프롬프트를 다시 입력할 필요가 없어요.",
+      "summary_2": "대화로 영상을 만든 뒤 편집 화면으로 옮기면 캔버스, 속성 패널, 타임라인이 나타나요. 키프레임을 추가하고 곡선을 드래그하며 3D 모델의 부품별 회전과 색도 조절할 수 있어요.",
+      "summary_3": "자체 모델 아이리스는 다음 동작을 타임라인에 반투명하게 제안해요. 탭 키로 미리 보고 다시 눌러 적용하는 방식이라, 생성과 직접 조작을 잇는 UX로 참고할 만해요.",
+      "url": "https://designcompass.org/2026/12/29/raylight-ai-motion-design-editable-layers/",
+      "link": "https://designcompass.org/2026/12/29/raylight-ai-motion-design-editable-layers/",
+      "source": "designcompass.org (web)",
+      "select_reason": "AI가 만든 모션을 디자이너가 레이어 단위로 직접 고칠 수 있게 한 디자인 도구의 UX 사례예요.",
+      "headline": "레이라이트가 AI로 만든 영상을 레이어별로 직접 고치게 했다",
+      "so_what": "색 하나 바꾸려고 프롬프트를 다시 쓰는 답답함을 덜어줘요. AI 결과물을 어디서부터 사람 손에 넘길지 설계할 때 참고하기 좋아요.",
+      "thumb": "reserve-thumb-3.webp"
+    }
+  ]
+}
